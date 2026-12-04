@@ -1,0 +1,6 @@
+theta=0.3  images +/-3000  quadrature 80:  |direct - modes| = 4.3e-03
+theta=0.3  images +/-3000  quadrature 400:  |direct - modes| = 9.4e-04
+theta=0.3  images +/-100000  quadrature 1000:  |direct - modes| = 2.7e-04
+theta=2.9  images +/-3000  quadrature 80:  |direct - modes| = 1.2e-02
+theta=2.9  images +/-3000  quadrature 400:  |direct - modes| = 2.6e-03
+theta=2.9  images +/-100000  quadrature 1000:  |direct - modes| = 7.4e-04

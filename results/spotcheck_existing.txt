@@ -1,0 +1,4 @@
+coils1m_part1.zip        zeros #1  checked 11  max |scanner - mpmath| = 2.47e-03  (local spacing 7.748, ratio 3.2e-04)
+coils1m_part2.zip        zeros #500,001  checked 11  max |scanner - mpmath| = 8.26e-07  (local spacing 0.580, ratio 1.4e-06)
+coils1e7.zip             zeros #10,000,000  checked 11  max |scanner - mpmath| = 4.83e-07  (local spacing 0.462, ratio 1.0e-06)
+coils1e8.zip             zeros #100,000,000  checked 11  max |scanner - mpmath| = 4.54e-07  (local spacing 0.399, ratio 1.1e-06)
