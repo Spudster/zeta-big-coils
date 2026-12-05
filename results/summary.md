@@ -1,6 +1,37 @@
 # Results
 
-**Status (2026-11-24, evening):** the write-up is `docs/note.md` (draft 4, which adds the window near zero #10¹³ and the second test). A short version for submission is `docs/paper.md`. **Where this file and the note differ, the note is right.** The sections further down are the working record of how the analysis developed. They use an older random-matrix limit (see the correction below), and the ones written before the tests say that the remainder does not shrink, which the tests corrected.
+**Status (2026-12-05):** the write-up is `docs/note.md` (draft 5, which adds the window near zero #10¹⁴ and the third test). A short version for submission is `docs/paper.md`. **Where this file and the note differ, the note is right.** The sections further down are the working record of how the analysis developed. They use an older random-matrix limit (see the correction below), and the ones written before the tests say that the remainder does not shrink, which the tests corrected.
+
+## The third test, near zero #10¹⁴ (2026-12-05)
+
+Draft 4 of the note recorded what the fits to ten windows predict at zero #10¹⁴, and fixed the sample beforehand: 2,000,000 coils, not to be extended or cut. Those predictions were in the public repository before the scan. The details are in the note, section 12.
+
+**The scan** (`scripts\precise_1e14.ps1`, 20 runs, 203 minutes of computing).
+- **It was started three times.** The first start was stopped by hand after eight minutes. The second ended after six minutes, for a reason that was not established. Neither had written a data file, and no value of B had been seen. The third start ran all 20 runs.
+- **All 20 runs passed their own checks** (`results/precise_scan_1e14.md`): the zero count agrees with the smooth count, and Z agrees with mpmath at 30 digits to 7.0×10⁻¹².
+- **ZetaCoils was not run at this height.**
+
+**The outcome** (`results/z1e14_test.md`). Measured minus predicted B, in standard errors:
+
+| Prediction | Flat | Reach | Gaps |
+|---|---|---|---|
+| a/N0 + b/N0², from ten windows (announced) | +2.5 | +2.8 | +2.8 |
+| a/N0² + b/N0³, from ten windows (announced) | −1.3 | −1.4 | +2.0 |
+| a/N0 + b/N0², fitted without the lowest window | +2.3 | +2.5 | +2.2 |
+| a/N0² + b/N0³, fitted without the lowest window | −0.3 | −0.4 | +1.8 |
+| a/N0 + b/N0², from the eight windows below #10¹² (the curve of Figure 2) | +3.0 | +3.3 | +3.8 |
+| a/N0² + b/N0³, from the eight windows below #10¹² | −2.0 | −2.2 | +2.0 |
+| Two-part picture with a fixed remainder, from the eight windows | +7.2 | +5.3 | |
+
+- **Measured:** B = 2.1724 ± 0.0015 (flat), 2.2525 ± 0.0016 (reach), 1.8425 ± 0.0011 (gaps). The shortfall for flat length is 0.0211 ± 0.0016.
+- **The verdict went the other way.** For the coil sizes the 1/N0 form predicted too low a B, by 2.5 and 2.8 standard errors, and the 1/N0² form passed. In the first two tests it was the 1/N0 form that passed.
+- **Still between the two forms.** All three times the measurement lay above the 1/N0 prediction and below the 1/N0² prediction. So the shortfall closes faster than the fitted 1/N0 form says and more slowly than the fitted 1/N0² form says. Its rate is open.
+- **The fits to all eleven windows still prefer the 1/N0 form** (χ² 11.89 against 23.74 for 9 degrees of freedom, flat length), but its correction term has shrunk with every window added, and without the lowest window the two forms fit equally well (10.60 against 9.97 for 8).
+- **The gaps closed faster than both forms said:** the 1/N0² form is 2.0 off and the 1/N0 form 2.8.
+- **The remainder shrank again.** For flat length it is 0.0151 ± 0.0028 at #10¹⁴ on rebuilt coils, against 0.0327 ± 0.0013 in the eight windows below #10¹² (8.3 standard errors; 7.2 on the true values).
+- **The fitted single power keeps rising:** 0.75, 0.84, 0.90, 0.95 for flat length with eight to eleven windows; 0.97, 1.17, 1.27, 1.35 for the gaps.
+- **A free limit no longer sits below the random-matrix value:** with a pure 1/N0 law it is 0.6σ (flat) and 1.6σ (reach) below.
+- **Next predictions, for zero #10¹⁵:** 0.0228 ± 0.0009 against 0.0169 ± 0.0006 for the flat-length shortfall (note, section 12). No scan is planned.
 
 ## The gap value for random matrices, calculated (2026-11-24, late evening)
 
@@ -83,16 +114,17 @@ All from `scripts\analyze.ps1`; details and tables are in `docs/note.md`. "Eight
 
 | Quantity | Flat length | Reach | Gap (control) |
 |---|---|---|---|
-| Zeta B, lowest window to #10¹³ | 2.1290 → 2.1681 | 2.2059 → 2.2474 | 1.8190 → 1.8403 |
-| Shortfall below the CUE limit | 0.0646 → 0.0255 | 0.0711 → 0.0296 | 0.0283 → 0.0070 |
+| Zeta B, lowest window to #10¹⁴ | 2.1290 → 2.1724 | 2.2059 → 2.2525 | 1.8190 → 1.8425 |
+| Shortfall below the CUE limit | 0.0646 → 0.0211 | 0.0711 → 0.0244 | 0.0283 → 0.0048 |
 | Free power α (1σ range), eight windows | 0.75 (0.66–0.83) | 0.68 (0.59–0.76) | 0.97 (0.82–1.12) |
 | Free power α (1σ range), nine windows | 0.84 (0.78–0.90) | 0.79 (0.73–0.84) | 1.17 (1.06–1.27) |
 | Free power α (1σ range), ten windows | 0.90 (0.85–0.95) | 0.85 (0.81–0.90) | 1.27 (1.18–1.37) |
-| Pure 1/N0, ten windows: χ² / dof | 11.31 / 9 | 19.05 / 9 | 23.15 / 9 |
-| Pure 1/N0², ten windows: χ² / dof | 302.28 / 9 | 374.12 / 9 | 55.19 / 9 |
-| a/N0 + b/N0²: χ² / dof, eight, nine and ten windows | 2.44 / 6, 3.47 / 7, 6.08 / 8 | 2.66 / 6, 3.82 / 7, 6.73 / 8 | 6.87 / 6, 11.23 / 7, 16.34 / 8 |
-| a/N0² + b/N0³: χ² / dof, eight, nine and ten windows | 6.87 / 6, 17.04 / 7, 23.08 / 8 | 8.61 / 6, 22.13 / 7, 29.64 / 8 | 3.80 / 6, 3.88 / 7, 5.12 / 8 |
-| Zeta's limit left free with pure 1/N0, against CUE, ten windows | 1.6σ below | 2.8σ below | 3.5σ above |
+| Free power α (1σ range), eleven windows | 0.95 (0.91–1.00) | 0.91 (0.87–0.95) | 1.35 (1.27–1.45) |
+| Pure 1/N0, eleven windows: χ² / dof | 14.13 / 10 | 21.45 / 10 | 38.21 / 10 |
+| Pure 1/N0², eleven windows: χ² / dof | 319.90 / 10 | 396.90 / 10 | 55.46 / 10 |
+| a/N0 + b/N0²: χ² / dof, eight to eleven windows | 2.44 / 6, 3.47 / 7, 6.08 / 8, 11.89 / 9 | 2.66 / 6, 3.82 / 7, 6.73 / 8, 14.39 / 9 | 6.87 / 6, 11.23 / 7, 16.34 / 8, 23.54 / 9 |
+| a/N0² + b/N0³: χ² / dof, eight to eleven windows | 6.87 / 6, 17.04 / 7, 23.08 / 8, 23.74 / 9 | 8.61 / 6, 22.13 / 7, 29.64 / 8, 30.43 / 9 | 3.80 / 6, 3.88 / 7, 5.12 / 8, 8.48 / 9 |
+| Zeta's limit left free with pure 1/N0, against CUE, eleven windows | 0.6σ below | 1.6σ below | 5.0σ above |
 
 The section just below was written on 2026-11-23 and refers to the eight windows.
 

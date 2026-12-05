@@ -27,27 +27,30 @@ A longer note with every check, every fit, the negative results in detail and th
 reproduce each number accompanies this paper (\texttt{docs/note.md} in the project repository).
 It is cited below as ``the full note''.}
 
-\date{24 November 2026}
+\date{5 December 2026}
 
 \begin{document}
 
 \begin{abstract}
 Between consecutive zeros, $\zeta(\half+it)$ traces a loop in the complex plane, which we call a coil.
 A coil is \emph{big} if it is longer than both of its neighbours, and $B$ is the average number of other
-coils between two consecutive big ones. Independent sizes would give exactly $2$. From $8.2$ million coils
-in ten windows between the first zero and zero number $10^{13}$, we find that $B$ rises from $2.129$ to
-$2.168$. For characteristic polynomials of random unitary matrices we measure $2.1935 \pm 0.0007$, and zeta
+coils between two consecutive big ones. Independent sizes would give exactly $2$. From $10.2$ million coils
+in eleven windows between the first zero and zero number $10^{14}$, we find that $B$ rises from $2.129$ to
+$2.172$. For characteristic polynomials of random unitary matrices we measure $2.1935 \pm 0.0007$, and zeta
 is below that at every height. The shortfall shrinks as the height $\Nz = \ln(t/2\pi)$ grows. To find out
-how fast, we twice wrote down what competing fits predicted for a higher window and only then scanned it,
-with $2$ million coils each time: near zero number $10^{12}$ and near zero number $10^{13}$. Both times the
-measurement fell between a fitted $1/\Nz$ form, which was $1.0$ and $1.6$ standard errors away, and a
-fitted $1/\Nz^2$ form, which was $3.2$ and $2.8$ standard errors away. For the gaps between zeros, used as
-a control, the $1/\Nz^2$ form is the one that predicted both windows, and there the random-matrix value
+how fast, we three times wrote down what competing fits predicted for a higher window and only then
+scanned it, with $2$ million coils each time: near zero numbers $10^{12}$, $10^{13}$ and $10^{14}$. Each
+time the measurement fell between a fitted $1/\Nz$ form and a fitted $1/\Nz^2$ form. In the first two
+tests the $1/\Nz$ form was $1.0$ and $1.6$ standard errors away and the $1/\Nz^2$ form $3.2$ and $2.8$.
+In the third it was the other way round: $2.5$ and $1.3$. So the shortfall closes faster than the fitted
+$1/\Nz$ form says and more slowly than the fitted $1/\Nz^2$ form says, and its rate remains open. For the
+gaps between zeros, used as a control, the $1/\Nz^2$ form predicted the first two windows and was $2.0$
+standard errors off at the third, and there the random-matrix value
 can also be calculated, which confirms the simulation. One part of the shortfall is
 explained. The zeros of zeta are displaced from even spacing by waves, one for each prime, and none is
 slower than the wave of the prime $2$, while the eigenvalues of random matrices carry waves of every
 length. Removing from random matrices the waves that zeta cannot have accounts for $48\%$ of the shortfall
-in the lowest window and $20\%$ to $24\%$ in the three highest, with nothing fitted to zeta. The remainder
+in the lowest window and $20\%$ to $25\%$ in the four highest, with nothing fitted to zeta. The remainder
 is unexplained, and it shrinks with height too. We found no earlier study of this statistic.
 \end{abstract}
 
@@ -121,7 +124,7 @@ directions:
 \section{Data}
 
 \subsection*{Windows}
-The data are $8.2$ million coils in ten windows, from the first zero to zero number $10^{13}$
+The data are $10.2$ million coils in eleven windows, from the first zero to zero number $10^{14}$
 (Table~\ref{tab:data}). The lowest window is wide in units of $\Nz$; the others are narrow.
 
 \subsection*{Two scanners}
@@ -137,15 +140,16 @@ changes on a grid, refine them by bisection, and sample each coil at $64$ equal 
   noise of about $10^{-3}$. Where two zeros lie very close together, $|Z|$ between them is smaller than
   that noise and the scanner counts zeros that are not there. In $300{,}000$ coils its own count check
   failed seven times, and $3{,}797$ of its rows are mislabeled.
-\item \lead{The two highest windows} come from a second program that removes the noise at its source.
+\item \lead{The three highest windows} come from a second program that removes the noise at its source.
   It writes $t=t_0+d$ with $t_0$ a whole number, reduces $t_0\ln n$ modulo $2\pi$ in integer arithmetic,
   and computes only the small part that depends on $d$ in double precision.
 \end{itemize}
 
 \subsection*{Checks of the second program}
 \begin{itemize}
-\item \lead{Against mpmath at 30 digits:} $Z$ agrees to $1.1\times10^{-10}$ near zero number $10^{12}$
-  and to $8.6\times10^{-12}$ near zero number $10^{13}$, at more than a hundred random points each.
+\item \lead{Against mpmath at 30 digits:} $Z$ agrees to $1.1\times10^{-10}$ near zero number $10^{12}$,
+  to $8.6\times10^{-12}$ near zero number $10^{13}$ and to $7.0\times10^{-12}$ near zero number $10^{14}$,
+  at more than a hundred random points each.
 \item \lead{Against the first program where that one works:} on all $100{,}000$ coils of the window at
   zero number $10^{10}$ every row agrees, and every coil that can be classified comes out the same in
   both, big or not big.
@@ -157,15 +161,15 @@ changes on a grid, refine them by bisection, and sample each coil at $64$ equal 
 
 \subsection*{Errors}
 Neighbouring coils are correlated, so standard errors come from a moving-block bootstrap \cite{K} with
-blocks of $1{,}000$ coils. Each of the two highest windows consists of $20$ runs of $100{,}000$ coils.
-The scatter between the runs gives $\pm 0.0015$ and $\pm 0.0010$ for flat length, against the bootstrap's
-$\pm 0.0016$ and $\pm 0.0013$.
+blocks of $1{,}000$ coils. Each of the three highest windows consists of $20$ runs of $100{,}000$ coils.
+The scatter between the runs gives $\pm 0.0015$, $\pm 0.0010$ and $\pm 0.0011$ for flat length, against
+the bootstrap's $\pm 0.0016$, $\pm 0.0013$ and $\pm 0.0015$.
 
 \begin{table}[ht]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{$B$ for zeta in the ten windows ($\pm$ one standard error), and the correlation $r$ of
+\caption{$B$ for zeta in the eleven windows ($\pm$ one standard error), and the correlation $r$ of
 Section~\ref{sec:shortfall} for flat length.}
 \label{tab:data}
 \begin{tabular}{@{}lrcllll@{}}
@@ -182,6 +186,7 @@ $10^{9}$ & $300{,}000$ & $17.90$ & $2.1555 \pm 0.0036$ & $2.2299 \pm 0.0039$ & $
 $10^{10}$ & $100{,}000$ & $20.08$ & $2.1531 \pm 0.0062$ & $2.2269 \pm 0.0069$ & $1.8376 \pm 0.0047$ & $0.4121$ \\
 $10^{12}$ & $2{,}000{,}000$ & $24.48$ & $2.1642 \pm 0.0016$ & $2.2430 \pm 0.0016$ & $1.8380 \pm 0.0010$ & $0.4066$ \\
 $10^{13}$ & $2{,}000{,}000$ & $26.69$ & $2.1681 \pm 0.0013$ & $2.2474 \pm 0.0015$ & $1.8403 \pm 0.0011$ & $0.4043$ \\
+$10^{14}$ & $2{,}000{,}000$ & $28.91$ & $2.1724 \pm 0.0015$ & $2.2525 \pm 0.0016$ & $1.8425 \pm 0.0011$ & $0.4028$ \\
 \midrule
 \multicolumn{3}{@{}l}{Random matrices, limit} & $2.1935 \pm 0.0007$ & $2.2770 \pm 0.0007$ & $1.8473 \pm 0.0005$ & $0.3903$ \\
 \bottomrule
@@ -231,21 +236,21 @@ over the region where the middle gap is the largest gives the probability that a
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig1_overview.png}
-\caption{$B$ (flat length) for random unitary matrices against matrix size, with the ten zeta windows
+\caption{$B$ (flat length) for random unitary matrices against matrix size, with the eleven zeta windows
 placed at $\Nz$ and at the effective size of \cite{BBLM}.}
 \label{fig:overview}
 \end{figure}
 
 \begin{itemize}
 \item \lead{$B$ is above $2$ and rises slowly with height:} from $2.1290 \pm 0.0022$ to
-  $2.1681 \pm 0.0013$ for flat length.
+  $2.1724 \pm 0.0015$ for flat length.
 \item \lead{It stays below the random-matrix limit at every height.} The shortfall for flat length falls
-  from $0.0646$ in the lowest window to $0.0255$ in the highest. For reach it falls from $0.0711$ to
-  $0.0296$.
+  from $0.0646$ in the lowest window to $0.0211$ in the highest. For reach it falls from $0.0711$ to
+  $0.0244$.
 \item \lead{Neither standard identification of zeta with a matrix size describes $B$}
   (Figure~\ref{fig:overview}). Placed at $N=\Nz$, zeta lies below the random-matrix curve: its values of
-  $B$ are those of matrices of size $4.8$ to $7.1$. Placed at the effective size of Bogomolny, Bohigas,
-  Leboeuf and Monastra \cite{BBLM}, which is $2.3$ to $6.1$ here, it lies above the curve. That effective
+  $B$ are those of matrices of size $4.8$ to $8.1$. Placed at the effective size of Bogomolny, Bohigas,
+  Leboeuf and Monastra \cite{BBLM}, which is $2.3$ to $6.7$ here, it lies above the curve. That effective
   size was derived for the spacing distribution, to leading order, so this is no contradiction.
 \end{itemize}
 
@@ -267,7 +272,7 @@ time-series literature \cite{BS} and, in this form, in Cheng and Ginos \cite{CGi
   $N$, from $+0.1619$ at $N=12$ to $+0.4574$ at $N=96$, while $r$ stays put: $0.3940$ and $0.3906$, with
   limit $0.3903$.
 \item \lead{Zeta's $r$ is higher and falls slowly towards that value} (Table~\ref{tab:data}): from
-  $0.4314$ to $0.4043$. This difference carries the whole shortfall: computed from the correlations
+  $0.4314$ to $0.4028$. This difference carries the whole shortfall: computed from the correlations
   alone, the shortfall is $94\%$ to $112\%$ of the measured one.
 \end{itemize}
 
@@ -276,7 +281,7 @@ are more alike than in random matrices, by an amount that shrinks with height. T
 shortfall. It does not explain it.
 
 %----------------------------------------------------------------------------------------------------
-\section{How fast does the shortfall close? Two tests fixed in advance}\label{sec:tests}
+\section{How fast does the shortfall close? Three tests fixed in advance}\label{sec:tests}
 
 Write $d(\Nz)$ for the shortfall: the random-matrix limit minus zeta's $B$. The error of the limit is the
 same for all windows, so it enters every fit as a shared offset.
@@ -306,11 +311,17 @@ committed to the project's working repository before the scan started (commit 19
 2026), and the window was scanned once. The public repository starts from a later snapshot and does not
 hold that history.
 
+\subsection*{The third test}
+We fitted the two forms to all ten windows and recorded their predictions for zero number $10^{14}$, with
+the same plan: $2$ million coils, not to be extended or cut. Predictions and plan stood in the previous
+version of this paper and of the full note, which were in the public repository before the scan. The
+window was scanned at the planned size.
+
 \begin{table}[ht]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{The two tests. Each prediction is the $B$ that a form, fitted only to the windows below the
+\caption{The three tests. Each prediction is the $B$ that a form, fitted only to the windows below the
 tested one, gives at the height of the tested window. In brackets: measured minus predicted $B$, in
 standard errors of that difference. The gap comparison of the first test was not announced beforehand.}
 \label{tab:tests}
@@ -325,6 +336,10 @@ from 8 windows & Gap & $1.8380 \pm 0.0010$ & $1.8350$ ($+2.1$) & $1.8376$ ($+0.3
 Zero number $10^{13}$, & Flat length & $2.1681 \pm 0.0013$ & $2.1653$ ($+1.6$) & $2.1723$ ($-2.8$) & \\
 $\Nz=26.69$, & Reach & $2.2474 \pm 0.0015$ & $2.2442$ ($+1.7$) & $2.2525$ ($-3.1$) & \\
 from 9 windows & Gap & $1.8403 \pm 0.0011$ & $1.8374$ ($+2.3$) & $1.8390$ ($+1.2$) & \\
+\midrule
+Zero number $10^{14}$, & Flat length & $2.1724 \pm 0.0015$ & $2.1682$ ($+2.5$) & $2.1745$ ($-1.3$) & \\
+$\Nz=28.91$, & Reach & $2.2525 \pm 0.0016$ & $2.2475$ ($+2.8$) & $2.2550$ ($-1.4$) & \\
+from 10 windows & Gap & $1.8425 \pm 0.0011$ & $1.8390$ ($+2.8$) & $1.8402$ ($+2.0$) & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -333,60 +348,69 @@ from 9 windows & Gap & $1.8403 \pm 0.0011$ & $1.8374$ ($+2.3$) & $1.8390$ ($+1.2
 \centering
 \includegraphics[width=\textwidth]{fig2_height.png}
 \caption{Zeta's $B$ (flat length) against height. The three curves are fitted to the eight windows below
-zero number $10^{12}$ and extended upwards. The diamonds are the two windows scanned afterwards.}
+zero number $10^{12}$ and extended upwards. The diamonds are the three windows scanned afterwards.}
 \label{fig:height}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{fig6_second_test.png}
-\caption{The second test for flat length. The curves are the two-term forms fitted to the nine windows
-below zero number $10^{13}$, with the standard errors of what they predict. The diamond is the tenth
+\includegraphics[width=\textwidth]{fig7_third_test.png}
+\caption{The third test for flat length. The curves are the two-term forms fitted to the ten windows
+below zero number $10^{14}$, with the standard errors of what they predict. The diamond is the eleventh
 window.}
-\label{fig:second}
+\label{fig:third}
 \end{figure}
 
 \subsection*{What the tests show for the coil sizes}
 \begin{itemize}
-\item \lead{The shortfall is still there at zero number $10^{13}$:} $0.0255 \pm 0.0015$ for flat length,
-  $17$ standard errors from zero.
-\item \lead{The $1/\Nz$ form passed both times,} within $1.0$ to $1.7$ standard errors.
-\item \lead{The fitted $1/\Nz^2$ form missed both times,} by $2.8$ to $3.7$ standard errors. Zeta's $B$
-  came out below it, even after the form had been refitted with the ninth window.
+\item \lead{The shortfall is still there at zero number $10^{14}$:} $0.0211 \pm 0.0016$ for flat length,
+  $13$ standard errors from zero.
+\item \lead{The $1/\Nz$ form passed the first two tests and missed the third.} It was within $1.0$ to
+  $1.7$ standard errors at zero numbers $10^{12}$ and $10^{13}$. At zero number $10^{14}$ zeta's $B$ came
+  out $2.5$ standard errors above it for flat length and $2.8$ for reach.
+\item \lead{The fitted $1/\Nz^2$ form missed the first two tests and passed the third.} Zeta's $B$ came
+  out below it by $2.8$ to $3.7$ standard errors at zero numbers $10^{12}$ and $10^{13}$, and by $1.3$
+  and $1.4$ at zero number $10^{14}$.
 \item \lead{A level below the limit is out.} That description predicted too low a $B$ at zero number
-  $10^{12}$, by $3.9$ standard errors for flat length. Carried on to zero number $10^{13}$ unchanged, it
-  is $6.0$ standard errors too low.
-\item \lead{Both times the measurement lay between the two fitted forms,} above the $1/\Nz$ prediction
-  and below the $1/\Nz^2$ prediction (Table~\ref{tab:tests}, Figures~\ref{fig:height}
-  and~\ref{fig:second}). The shortfall closes somewhat faster than the fitted $1/\Nz$ form says and
-  clearly more slowly than the fitted $1/\Nz^2$ form says.
+  $10^{12}$, by $3.9$ standard errors for flat length. Carried on to zero number $10^{14}$ unchanged, it
+  is $7.2$ standard errors too low.
+\item \lead{All three times the measurement lay between the two fitted forms,} above the $1/\Nz$
+  prediction and below the $1/\Nz^2$ prediction (Table~\ref{tab:tests}, Figures~\ref{fig:height}
+  and~\ref{fig:third}). The first two times it lay nearer the $1/\Nz$ form, the third time nearer the
+  $1/\Nz^2$ form. The shortfall closes faster than the fitted $1/\Nz$ form says and more slowly than the
+  fitted $1/\Nz^2$ form says.
 \end{itemize}
 
-\subsection*{All ten windows}
-The form $a/\Nz+b/\Nz^2$ describes them ($\chi^2=6.08$ for $8$ degrees of freedom, flat length, with
-$a=0.774 \pm 0.045$ and $b=-1.22 \pm 0.53$). The form $a/\Nz^2+b/\Nz^3$ fits poorly ($\chi^2=23.08$,
-probability $0.0033$). A single power $d=c/\Nz^{\alpha}$ gives $\alpha=0.90$ ($1\sigma$ range $0.85$ to
-$0.95$) for flat length and $0.85$ ($0.81$ to $0.90$) for reach.
+\subsection*{All eleven windows}
+The form $a/\Nz+b/\Nz^2$ is still the better description of them ($\chi^2=11.89$ for $9$ degrees of
+freedom, flat length, with $a=0.735 \pm 0.042$ and $b=-0.74 \pm 0.50$). The form $a/\Nz^2+b/\Nz^3$ fits
+poorly ($\chi^2=23.74$, probability $0.0047$). But the $1/\Nz$ form gets there by moving: its correction
+term was $b=-2.21$ on eight windows and has shrunk with every window added. That is why it can fit all
+eleven windows and still have predicted the eleventh too low. A single power $d=c/\Nz^{\alpha}$ gives
+$\alpha=0.95$ ($1\sigma$ range $0.91$ to $1.00$) for flat length and $0.91$ ($0.87$ to $0.95$) for
+reach.
 
 \subsection*{What the tests do not show}
 \begin{itemize}
-\item \lead{They do not establish a $1/\Nz$ law.} The fitted single power rose from $0.75$ on eight
-  windows to $0.84$ on nine and $0.90$ on ten. A power that keeps rising is what a sum of terms looks
-  like when it is read as one power. The data are consistent with a leading $1/\Nz$ term and do not
-  prove one.
+\item \lead{They do not establish a $1/\Nz$ law, nor a $1/\Nz^2$ law.} After two tests the $1/\Nz$ form
+  looked the better guide, and the third test does not bear that out. The fitted single power rose from
+  $0.75$ on eight windows to $0.84$, $0.90$ and $0.95$ as the three test windows were added. A power that
+  keeps rising is what a sum of terms looks like when it is read as one power. The data are consistent
+  with a leading $1/\Nz$ term and do not prove one.
 \item \lead{They do not exclude every $1/\Nz^2$ law.} A form with more correction terms could pass
-  through all ten windows.
+  through all eleven windows.
 \item \lead{The choice between the two forms leans on the lowest window.} Fitted without it, the two
-  forms are $+1.5$ and $-1.6$ standard errors from the measurement at zero number $10^{13}$ (flat
-  length), so that test no longer separates them. At zero number $10^{12}$ the $1/\Nz^2$ form still
-  missed by $2.3$ without the lowest window.
-\item \lead{The two tests are not independent.} The predictions of the second were fitted with the
-  window of the first.
+  forms describe the other ten windows equally well ($\chi^2=10.60$ and $9.97$ for $8$ degrees of
+  freedom, flat length). In the third test that window matters little for the $1/\Nz$ form, whose
+  prediction is $2.3$ standard errors too low without it and $2.5$ with it.
+\item \lead{The three tests are not independent.} Each prediction was fitted with the windows of the
+  earlier tests.
 \end{itemize}
 
 \subsection*{The next prediction}
-Fitted to all ten windows, the two forms give shortfalls of $0.0253 \pm 0.0010$ and $0.0191 \pm 0.0006$
-for flat length at zero number $10^{14}$ ($\Nz=28.91$). We record them before any scan at that height.
+Fitted to all eleven windows, the two forms give shortfalls of $0.0228 \pm 0.0009$ and
+$0.0169 \pm 0.0006$ for flat length at zero number $10^{15}$ ($\Nz=31.13$). We record them before any
+scan at that height.
 
 %----------------------------------------------------------------------------------------------------
 \section{A control: the gaps between zeros}\label{sec:gaps}
@@ -397,16 +421,18 @@ zeros? Taking the normalised gap as the ``size'' makes $B$ a pure spacing statis
 \item \lead{For gaps $B$ is below $2$,} because a long gap tends to sit next to a short one. Random
   matrices give $1.8473 \pm 0.0005$ (calculated: $1.8470$, Section~\ref{sec:cue}).
 \item \lead{Zeta is below that at every height} (Table~\ref{tab:data}). The shortfall falls from
-  $0.0283$ in the lowest window to $0.0070$ in the highest. So the positions of the zeros alone produce
+  $0.0283$ in the lowest window to $0.0048$ in the highest. So the positions of the zeros alone produce
   a shortfall of the same kind.
-\item \lead{For the gaps the $1/\Nz^2$ form is the one that predicts.} It was $0.3$ standard errors
-  from the measurement at zero number $10^{12}$ and $1.2$ at zero number $10^{13}$, while the $1/\Nz$
-  form was $2.1$ and $2.3$ away (Table~\ref{tab:tests}). With ten windows $a/\Nz^2+b/\Nz^3$ fits
-  ($\chi^2=5.12$ for $8$ degrees of freedom) and $a/\Nz+b/\Nz^2$ fits poorly ($16.34$). A leading
+\item \lead{For the gaps the $1/\Nz^2$ form is the better guide, though it too ran low at the third
+  test.} It was $0.3$ standard errors from the measurement at zero number $10^{12}$, $1.2$ at zero number
+  $10^{13}$ and $2.0$ at zero number $10^{14}$, while the $1/\Nz$ form was $2.1$, $2.3$ and $2.8$ away
+  (Table~\ref{tab:tests}). Each time zeta's $B$ was above both predictions, so the gap shortfall closes
+  faster than either form says. With eleven windows $a/\Nz^2+b/\Nz^3$ fits ($\chi^2=8.48$ for $9$ degrees
+  of freedom) and $a/\Nz+b/\Nz^2$ fits poorly ($23.54$). A leading
   correction of order $1/\Nz^2$ is what \cite{BBLM} found for the spacing distribution.
 \item \lead{So the coil sizes carry something that closes more slowly than the positions of the zeros
-  do.} The single powers on ten windows are $0.90$ ($0.85$ to $0.95$) for flat length and $1.27$
-  ($1.18$ to $1.37$) for the gaps.
+  do.} The single powers on eleven windows are $0.95$ ($0.91$ to $1.00$) for flat length and $1.35$
+  ($1.27$ to $1.45$) for the gaps.
 \end{itemize}
 
 %----------------------------------------------------------------------------------------------------
@@ -421,8 +447,8 @@ $0.002$ in every window. The same construction is applied to the eigenangles of 
 of size $256$, about a million coils.
 \begin{itemize}
 \item \lead{The shortfall is short-range.} Rebuilt from only the four zeros that bound a coil and its two
-  neighbours ($K=1$), zeta and random matrices already differ by $46\%$ of the full shortfall, averaged
-  over the windows. With $K=2$ to $8$ it is $83\%$ to $90\%$, and from $K=12$ on all of it is there.
+  neighbours ($K=1$), zeta and random matrices already differ by $45\%$ of the full shortfall, averaged
+  over the windows. With $K=2$ to $8$ it is $81\%$ to $90\%$, and from $K=12$ on all of it is there.
 \end{itemize}
 
 \subsection*{Waves}
@@ -433,7 +459,7 @@ formally, a sum of oscillations with one term for each prime power $p^k$ \cite{B
   u_n \;\approx\; \text{constant} \;+\; \frac1\pi \sum_{p^k} \frac{\sin(k\,\gamma_n \log p)}{k\,p^{k/2}} .
 \]
 Counted in zeros, the term of $p^k$ is a wave with $k\log p/\Nz$ cycles per zero. The slowest belongs to
-the prime $2$: one cycle every $\Nz/\log 2$ zeros, which is $14$ to $39$ zeros over our heights.
+the prime $2$: one cycle every $\Nz/\log 2$ zeros, which is $14$ to $42$ zeros over our heights.
 \begin{itemize}
 \item \lead{Zeta's zeros carry no wave slower than that of the prime $2$. The eigenangles of a random
   matrix carry waves of every length.} This difference is known: by semiclassical arguments, Berry
@@ -475,6 +501,7 @@ $10^{9}$ & $17.90$ & $0.0408$ & $0.0113 \pm 0.0009$ & $28\%$ & $0.0295 \pm 0.004
 $10^{10}$ & $20.08$ & $0.0412$ & $0.0081 \pm 0.0010$ & $20\%$ & $0.0330 \pm 0.0073$ \\
 $10^{12}$ & $24.48$ & $0.0316$ & $0.0065 \pm 0.0008$ & $21\%$ & $0.0250 \pm 0.0029$ \\
 $10^{13}$ & $26.69$ & $0.0267$ & $0.0063 \pm 0.0008$ & $24\%$ & $0.0204 \pm 0.0028$ \\
+$10^{14}$ & $28.91$ & $0.0201$ & $0.0050 \pm 0.0008$ & $25\%$ & $0.0151 \pm 0.0028$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -489,15 +516,18 @@ than the prime-$2$ wave, and for zeta.}
 
 \begin{itemize}
 \item \lead{One identified difference accounts for $48\%$ of the shortfall in the lowest window and
-  $20\%$ to $24\%$ in the three highest.} Nothing in this part is fitted to zeta. It follows from the
+  $20\%$ to $25\%$ in the four highest.} Nothing in this part is fitted to zeta. It follows from the
   random-matrix simulation and from where the prime-$2$ wave lies.
 \item \lead{This part falls like $1/\Nz^2$.} It follows $7.92\times(\text{cut})^2$ to within $0.0012$,
   and the cut is proportional to $1/\Nz$.
 \item \lead{The remainder is unexplained, and it closes too.} Over the eight windows below zero number
   $10^{12}$ it shows no trend: its weighted mean is $0.0327 \pm 0.0013$, and a constant fits
   ($\chi^2=2.7$ for $7$ degrees of freedom). That is why a level below the random-matrix limit looked
-  plausible in Section~\ref{sec:tests}. In the two windows scanned later the remainder is
-  $0.0250 \pm 0.0029$ and $0.0204 \pm 0.0028$, which is $3.6$ and $5.8$ standard errors below that mean.
+  plausible in Section~\ref{sec:tests}. In the three windows scanned later the remainder is
+  $0.0250 \pm 0.0029$, $0.0204 \pm 0.0028$ and $0.0151 \pm 0.0028$, which is $3.6$, $5.8$ and $8.3$
+  standard errors below that mean. In the highest window the rebuilt $B$ is $0.003$ above the true one,
+  more than in any other; on the true values of $B$ its remainder is $7.2$ standard errors below the
+  lower windows.
   By the filtering experiment it sits mostly in the waves between the prime-$2$ wave and about $0.25$
   cycles per zero, where zeta has a few separate prime waves and a random matrix has a continuous range.
 \item \lead{Why eight windows could not show this.} A $1/\Nz$ law for the whole shortfall, minus a
@@ -525,12 +555,13 @@ than the prime-$2$ wave, and for zeta.}
 
 \begin{itemize}
 \item \lead{The limit is assumed, not shown.} We compare zeta with the large-$N$ random-matrix value on
-  the assumption that zeta's $B$ tends to it. Nothing proves that for this statistic. With ten windows,
-  a pure $1/\Nz$ law with a free limit lands $1.6$ standard errors below the random-matrix value for flat
-  length and $2.8$ for reach.
-\item \lead{The margins of the tests are about three standard errors,} the two tests share data, and
-  the size of the first test window was changed during the test (Section~\ref{sec:tests}).
-\item \lead{The range of heights is short.} $\Nz$ runs from $10$ to $26.7$. Each further factor of ten in
+  the assumption that zeta's $B$ tends to it. Nothing proves that for this statistic. With eleven windows,
+  a pure $1/\Nz$ law with a free limit lands $0.6$ standard errors below the random-matrix value for flat
+  length and $1.6$ for reach.
+\item \lead{The margins of the tests are about three standard errors, and the tests disagree.} The
+  first two favoured the $1/\Nz$ form and the third the $1/\Nz^2$ form. The three tests also share data,
+  and the size of the first test window was changed during the test (Section~\ref{sec:tests}).
+\item \lead{The range of heights is short.} $\Nz$ runs from $10$ to $28.9$. Each further factor of ten in
   the zero number adds only $2.2$ and costs about three times as much to scan.
 \item \lead{The lowest window is special.} It is wide in $\Nz$, its first zeros are the least accurate,
   and the choice between the two fitted forms depends on it.
@@ -539,7 +570,7 @@ than the prime-$2$ wave, and for zeta.}
 \item \lead{Section~\ref{sec:waves} rests on single runs:} one sample of random matrices, one rebuilding
   depth and one placement of the cut.
 \item \lead{Two programs made the data.} They agree on every coil of the window at zero number
-  $10^{10}$. Near zero number $10^{13}$ only the second was run, checked against mpmath.
+  $10^{10}$. Near zero numbers $10^{13}$ and $10^{14}$ only the second was run, checked against mpmath.
 \item \lead{The literature search was not exhaustive.}
 \end{itemize}
 
@@ -555,7 +586,7 @@ densities have been calculated for random matrices \cite{ABGVV}. Its random-matr
 The repository \url{https://github.com/Spudster/zeta-big-coils} holds all code, result files and the
 full note, including both scanners. Every number quoted here is produced by a script in \texttt{analysis/} and stored in a file in \texttt{results/}. The command
 \texttt{python analysis/check\_note.py docs/paper.md} looks up each number of this paper among those
-files, and Section~14 of the full note lists the command behind each result.
+files, and Section~15 of the full note lists the command behind each result.
 
 %----------------------------------------------------------------------------------------------------
 \section*{Contributions}
@@ -566,7 +597,7 @@ files, and Section~14 of the full note lists the command behind each result.
   project, and the scanner that produced the first eight windows is part of that project. He directed
   the work, decided what to pursue, and is responsible for the content.
 \item \lead{Claude} (AI models made by Anthropic, used through Claude Code and an earlier chat session)
-  wrote the analysis code, including the precise scanner used for the two highest windows, ran the scans
+  wrote the analysis code, including the precise scanner used for the three highest windows, ran the scans
   and simulations, carried out the literature search and the reference checks, did the statistical
   analysis, and drafted the text and figures.
 \end{itemize}

@@ -12,10 +12,10 @@ This page explains the project in plain language. The technical write-up is [`do
 - Coils come in different sizes. Call a coil **big** if it is larger than the coil before it and the coil after it.
 - **Question:** on average, how many other coils sit between one big coil and the next?
 - If coil sizes were purely random, the answer would be exactly **2**.
-- For zeta it is about **2.13 to 2.17**, measured on 8.2 million coils.
+- For zeta it is about **2.13 to 2.17**, measured on 10.2 million coils.
 - For random matrices, the standard mathematical stand-in for zeta, it is **2.19**.
 - Zeta is slowly moving towards the random-matrix value as you go further along the line. How fast it gets there, and why it starts lower, is what this project measures.
-- We also put the "how fast" to a test, twice: we wrote down predictions for the trillionth zero and later for the ten-trillionth zero, and only then measured there. The same rule held both times.
+- We also put the "how fast" to a test, three times: we wrote down predictions for the trillionth zero, then the ten-trillionth, then the hundred-trillionth, and only then measured there. The first two tests favoured a slow rule. The third favoured a faster one. So the speed is still an open question.
 
 ## How this came about
 
@@ -43,29 +43,28 @@ So this one number measures how much a coil "knows" about the coils next to it.
 
 ## What we found
 
-1. **Zeta's count is above 2 and below the model.** It rises from 2.13 near the start to 2.168 at the ten-trillionth zero. The model gives 2.19.
+1. **Zeta's count is above 2 and below the model.** It rises from 2.13 near the start to 2.172 at the hundred-trillionth zero. The model gives 2.19.
 2. **The gap closes slowly, and we tested how slowly.**
    - From the first eight batches of data (up to the ten-billionth zero), three different rules for the closing fitted equally well.
-   - We wrote down what each rule predicts at the trillionth zero. Then we measured 2 million coils there.
-   - One rule held: the gap closes roughly in proportion to 1 divided by the logarithm of the height. That is very slow.
-   - The other two missed by 3 to 4 times their margin of error, one on each side.
-   - We then repeated the test one step further out, at the ten-trillionth zero. This time the amount of data (2 million coils) was fixed before measuring, and it was not changed.
-   - The same rule held again, within 1.6 times its margin of error. The faster rule missed again, by 2.8 times.
-   - Both times the measurement landed between the two rules, closer to the slow one. So "1 divided by the logarithm" is the best simple description we have. It is not a proven law.
+   - **First test.** We wrote down what each rule predicts at the trillionth zero. Then we measured 2 million coils there. One rule held: the gap closes roughly in proportion to 1 divided by the logarithm of the height. That is very slow. The other two missed by 3 to 4 times their margin of error, one on each side.
+   - **Second test.** We repeated it one step further out, at the ten-trillionth zero. This time the amount of data (2 million coils) was fixed before measuring, and it was not changed. The slow rule held again, within 1.6 times its margin of error. The faster rule missed again, by 2.8 times.
+   - **Third test.** We repeated it once more, at the hundred-trillionth zero, with the same fixed amount of data. This time it went the other way. The slow rule missed, by 2.5 times its margin of error. The faster rule held, within 1.3 times.
+   - **What that adds up to.** All three times the measurement landed between the two rules: closer to the slow one twice, closer to the faster one the third time. So the gap closes faster than the slow rule says and more slowly than the faster rule says. Neither rule is established, and an earlier version of this page, written after two tests, leaned too far towards the slow one.
+   - **What is settled.** The gap is real and it keeps shrinking. At the hundred-trillionth zero it is still 13 times its margin of error away from nothing. The third rule, in which the gap stops shrinking at some level, is ruled out.
 3. **We know where the difference sits.** It comes down to how similar a coil is to its neighbour and to its next neighbour. Two numbers describe that, and they account for the whole difference between zeta and the model.
-4. **It is not only about coil sizes.** The distances between zeros, with no size information at all, show the same kind of gap from the model. That gap closes faster: for the distances, the faster rule is the one that predicted both new measurements. For the distances the model's number can also be worked out exactly from known formulas. It comes to 1.8470, and our simulation had given 1.8473, give or take 0.0005. So the simulation checks out.
+4. **It is not only about coil sizes.** The distances between zeros, with no size information at all, show the same kind of gap from the model. That gap closes faster: for the distances, the faster rule predicted the first two new measurements, and at the third the gap had closed even more than that rule said. For the distances the model's number can also be worked out exactly from known formulas. It comes to 1.8470, and our simulation had given 1.8473, give or take 0.0005. So the simulation checks out.
 5. **We can explain part of it.** Each zero sits a little off from perfectly even spacing. Those nudges are made of waves, one wave for each prime number. The slowest wave belongs to the smallest prime, 2, so zeta has no waves slower than that one. The random model has waves of every length. Take the extra slow waves out of the model, and about half of the gap near the start disappears, and between a fifth and a quarter of it from the ten-billionth zero on. Nothing in that calculation is adjusted to fit zeta. The section *What "prime waves" means* below explains the waves.
-6. **The rest is unexplained, and it shrinks too.** Up to the ten-billionth zero, what was left looked steady at about 0.03, and an earlier version of this page said it was not shrinking. The two measurements further out corrected that: it is about 0.025 at the trillionth zero and about 0.02 at the ten-trillionth. Two attempts to build zeta's number from random matrices plus primes did not work.
-7. **Measuring that far out needed a second tool.** At the trillionth zero the original scanner starts to miscount, at rare spots where two zeros sit almost on top of each other. A second scanner, which keeps more digits where it matters, did that measurement and the one at the ten-trillionth zero. The two scanners agree on every coil at the ten-billionth zero, where both work.
+6. **The rest is unexplained, and it shrinks too.** Up to the ten-billionth zero, what was left looked steady at about 0.03, and an earlier version of this page said it was not shrinking. The three measurements further out corrected that: it is about 0.025 at the trillionth zero, about 0.02 at the ten-trillionth and about 0.015 at the hundred-trillionth. Two attempts to build zeta's number from random matrices plus primes did not work.
+7. **Measuring that far out needed a second tool.** At the trillionth zero the original scanner starts to miscount, at rare spots where two zeros sit almost on top of each other. A second scanner, which keeps more digits where it matters, did that measurement and the two further out. The two scanners agree on every coil at the ten-billionth zero, where both work.
 8. **It seems to be new.** We found no earlier study of this count. We also asked on MathOverflow, a question site for mathematicians, and after ten days no earlier study had been named. Related work exists on the sizes of the coils and on patterns in the distances between zeros. The fact that zeta has no waves slower than the prime 2's was already known; what it does to this count was not.
 
 ![Zeta's count against height, with the random-matrix value](results/fig2_height.png)
 
-*Each blue dot is one batch of coils; further right is further along the line. The orange line is the random-matrix value. The grey curves are the three candidate rules, drawn from the first eight batches only. The two diamonds on the right are the batches at the trillionth and the ten-trillionth zero, measured afterwards. Both land closest to the solid curve.*
+*Each blue dot is one batch of coils; further right is further along the line. The orange line is the random-matrix value. The grey curves are the three candidate rules, drawn from the first eight batches only. The three diamonds on the right are the batches at the trillionth, the ten-trillionth and the hundred-trillionth zero, measured afterwards. The first two land closest to the solid curve. The third lands between the solid and the dashed curve, nearer the dashed one.*
 
 ![The random model with and without its slow waves, against zeta](results/fig5_slow_waves.png)
 
-*The solid orange line is the random model. The open orange circles are the same model with the slow waves removed, the ones zeta cannot have. Zeta (blue) runs below them. The distance is steady over the first eight batches and smaller in the last two.*
+*The solid orange line is the random model. The open orange circles are the same model with the slow waves removed, the ones zeta cannot have. Zeta (blue) runs below them. The distance is steady over the first eight batches and smaller in each of the last three.*
 
 ## What "prime waves" means
 
@@ -81,14 +80,14 @@ So this one number measures how much a coil "knows" about the coils next to it.
 - **A smaller prime gives a lower, louder note.** The prime 2 is the lowest and the strongest.
 - **There is no note below it.** Nothing in zeta ripples more slowly than the wave of the prime 2.
 
-At the ten-trillionth zero, roughly:
+At the hundred-trillionth zero, roughly:
 
 | Prime | One full ripple takes about | Strength (relative) |
 |---|---|---|
-| 2 | 38 zeros | 0.71 |
-| 3 | 24 zeros | 0.58 |
-| 5 | 17 zeros | 0.45 |
-| 7 | 14 zeros | 0.38 |
+| 2 | 42 zeros | 0.71 |
+| 3 | 26 zeros | 0.58 |
+| 5 | 18 zeros | 0.45 |
+| 7 | 15 zeros | 0.38 |
 
 (The length of a ripple is the height N₀ divided by the logarithm of the prime, and its strength goes like 1 divided by the square root of the prime.)
 
@@ -107,7 +106,7 @@ In one sentence: the zeros are slightly more orderly than the random model that 
 
 **What it says:**
 - **The zeros are not independent of each other.** If they were, the count would be exactly 2. It is not, so each stretch of zeros "knows" about the stretch next to it.
-- **They follow the random model only approximately at any height we can reach.** The accepted picture is that the zeros behave like the random model far enough out. Our count measures how far short of that they still are, and how slowly they get there. At the ten-trillionth zero the gap has shrunk to less than half its starting size, and it is still clearly there.
+- **They follow the random model only approximately at any height we can reach.** The accepted picture is that the zeros behave like the random model far enough out. Our count measures how far short of that they still are, and how slowly they get there. At the hundred-trillionth zero the gap has shrunk to about a third of its starting size, and it is still clearly there.
 - **Over long stretches they are steadier than the model.** The model has slow drifts, where coils gradually get bigger and then smaller over many zeros. Zeta has no drift slower than the one set by the prime 2.
 - **The primes leave a visible fingerprint.** The difference from the model is not noise. Part of it sits exactly where the prime formula says it should, and we can calculate that part without adjusting anything to fit.
 
@@ -134,7 +133,7 @@ There is no everyday practical use here, such as security or finding primes. The
 - **A warning others can use.** The note records exactly where and why the simpler scanner fails. That saves the next person from trusting bad data.
 
 **As a way of working:**
-- **Predictions written down before measuring.** Twice the expected result was recorded first, and only then measured. That is a template for any computing experiment where it is tempting to fit the story to the result.
+- **Predictions written down before measuring.** Three times the expected result was recorded first, and only then measured. The third time the result went against what the first two had suggested, and it is reported the same way. That is a template for any computing experiment where it is tempting to fit the story to the result.
 - **Every number traceable.** One command (`python analysis/check_note.py`) confirms that each number in the paper comes from a results file. The same habit serves any report where a figure has to be defensible.
 - **A worked example of research done with an AI assistant.** It says who did what, and its checks do not depend on trusting the assistant.
 
@@ -156,7 +155,7 @@ There is no everyday practical use here, such as security or finding primes. The
 
 - **It is not pure chance.** The number is above 2, which means each loop "knows" something about its neighbours.
 - **It is not quite the model either.** The real thing runs a little below the model and catches up very slowly.
-- **We made bets in advance.** Twice we wrote down what we expected to see much further out, and then measured there: at the trillionth loop and at the ten-trillionth loop. The same guess won both times.
+- **We made bets in advance.** Three times we wrote down what we expected to see much further out, and then measured there: at the trillionth loop, the ten-trillionth and the hundred-trillionth. One guess won the first two times and the other guess won the third. So how fast it catches up is still open.
 - **We know part of the reason.** Each prime number adds a ripple to the pattern. The smallest prime, 2, makes the longest ripple, so nothing longer exists. The model has ripples of every length. Take the extra-long ones out of the model and part of the difference disappears.
 - **The rest is still a mystery.**
 
@@ -166,7 +165,7 @@ Honest answers to the usual follow-ups:
 - **Does this prove the Riemann hypothesis?** No. It has nothing to say about it.
 - **Is it a big discovery?** No. It is a small, new measurement. It gives one more way to compare zeta with its random model, and it shows a difference that fades slowly as you go higher.
 - **Is the difference a mistake?** We checked the zero positions against an independent program, and the random-matrix value three different ways. From the trillionth zero on we used a second scanner, checked against the first where both work and against an independent high-precision calculation. The details are in the note.
-- **What is still open?** What the unexplained part of the difference is, and the exact rule by which the gap closes. Theory expects zeta to reach the model eventually, and the two measurements far out fit that. The predictions for the next step, the hundred-trillionth zero, are already written into the note.
+- **What is still open?** What the unexplained part of the difference is, and the exact rule by which the gap closes. Theory expects zeta to reach the model eventually, and the three measurements far out fit that. The predictions for the next step, the quadrillionth zero, are already written into the note. No measurement there is planned.
 
 ## Words used here
 
@@ -184,13 +183,13 @@ Honest answers to the usual follow-ups:
 
 ## What is in this repository
 
-- **The write-up:** [`docs/note.md`](docs/note.md) (draft 4), with tables, figures and references. It is the full record.
+- **The write-up:** [`docs/note.md`](docs/note.md) (draft 5), with tables, figures and references. It is the full record.
 - **The short version:** [`docs/paper.pdf`](docs/paper.pdf), 13 pages, for submission. Its sources are `docs/paper.md` and `docs/paper.tex`.
 - **Literature notes:** `docs/literature.md`: what was searched, how each reference was checked, and what came back from the question asked on [MathOverflow](https://mathoverflow.net/q/518185).
 - **The working record:** `results/summary.md`, and every result file the write-up quotes, in `results/`.
 - **The two scanners:**
   - `ZetaCoils/` (C#, .NET 8) finds the zeros and measures the coils for the first eight windows. Its README lists its options and its CSV columns.
-  - `analysis/precise_scan.py` does the same at the trillionth and the ten-trillionth zero, where double precision is no longer enough.
+  - `analysis/precise_scan.py` does the same at the trillionth, the ten-trillionth and the hundred-trillionth zero, where double precision is no longer enough.
 - **Analysis code:** `analysis/` (Python) and `scripts/` (PowerShell, written for Windows).
 
 ## Reproducing the results
@@ -211,10 +210,10 @@ python analysis/check_paper_tex.py             (the LaTeX against the Markdown)
 powershell -ExecutionPolicy Bypass -File scripts\analyze.ps1 -SkipStats
 ```
 
-**Rescanning** (hours). The raw coil files, about 1.4 GB, are not included.
-- **The scan scripts write them into `data\`.** `scripts\run_phase2.ps1` builds ZetaCoils and scans six of the first eight windows. `scripts\precise_1e12.ps1` and `scripts\precise_1e13.ps1` scan the two highest.
+**Rescanning** (hours). The raw coil files, about 1.7 GB, are not included.
+- **The scan scripts write them into `data\`.** `scripts\run_phase2.ps1` builds ZetaCoils and scans six of the first eight windows. `scripts\precise_1e12.ps1`, `scripts\precise_1e13.ps1` and `scripts\precise_1e14.ps1` scan the three highest.
 - **The rest came from earlier runs of ZetaCoils:** coils 1 to 1,000,000 in two halves, 200,000 coils from zero #10⁷ and 100,000 from zero #10⁸. The scripts look for them as zip files in `..\ZetaFunction\data`, a path set at the top of `scripts\analyze.ps1` and `analysis\zeros_only.py`.
-- **Section 14 of the note** lists the command behind every result.
+- **Section 15 of the note** lists the command behind every result.
 
 ## Who did what
 

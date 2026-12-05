@@ -198,5 +198,25 @@
   "file": "p1e13a.csv+p1e13b.csv+p1e13c.csv+p1e13d.csv+p1e13e.csv+p1e13f.csv+p1e13g.csv+p1e13h.csv+p1e13i.csv+p1e13j.csv+p1e13k.csv+p1e13l.csv+p1e13m.csv+p1e13n.csv+p1e13o.csv+p1e13p.csv+p1e13q.csv+p1e13r.csv+p1e13s.csv+p1e13t.csv",
   "first_zero": 10000000000000,
   "size": "3d"
+ },
+ {
+  "n": 2000000,
+  "B": 2.170756957457805,
+  "B_from_p": 2.1707598575059097,
+  "p": 0.31538181538181537,
+  "rho1": 0.2887223614205214,
+  "rho2": 0.15282855493665382,
+  "B_cop": 2.161831867706402,
+  "N0": 28.907302904491456,
+  "Neff": 6.653241123647259,
+  "t_lo": 22514484222485.836,
+  "t_hi": 22514484657198.35,
+  "se_B": 0.001481096938582805,
+  "se_rho1": 0.00048807772240865683,
+  "se_rho2": 0.00048105880980840114,
+  "se_B_cop": 0.0008632588611414359,
+  "file": "p1e14a.csv+p1e14b.csv+p1e14c.csv+p1e14d.csv+p1e14e.csv+p1e14f.csv+p1e14g.csv+p1e14h.csv+p1e14i.csv+p1e14j.csv+p1e14k.csv+p1e14l.csv+p1e14m.csv+p1e14n.csv+p1e14o.csv+p1e14p.csv+p1e14q.csv+p1e14r.csv+p1e14s.csv+p1e14t.csv",
+  "first_zero": 100000000000000,
+  "size": "3d"
  }
 ]

@@ -35,7 +35,7 @@ from zeros_only import WINDOWS, ROOT, load_window, unfolded, p_and_se
 from spectral_filter import cue_task, zeta_task, highpass_seq, EDGE
 
 FRACTION = 0.98                 # cut just below the prime-2 line
-PREDICT = (1e11, 1e12, 1e13)    # zero numbers for which the slow-wave part is also worked out
+PREDICT = (1e11, 1e12, 1e13, 1e14)    # zero numbers for which the slow-wave part is also worked out
 from fit_alpha import NEW_FROM  # windows from this zero number on were scanned after the predictions were written down
 SIZES = ('gap', 'flat', 'reach')
 

@@ -86,7 +86,7 @@ def two_term_fits(Z, Binf, Binf_se, with_cov=False):
 
 def fig2_height():
     """Zeta's B against height. The three curves are fitted to the windows below zero number 10^12 only and extended
-    upwards; the windows from 10^12 on, scanned afterwards, are the tests (note, sections 10 and 11)."""
+    upwards; the windows from 10^12 on, scanned afterwards, are the tests (note, sections 10 to 12)."""
     C = load('cue.json'); Z = sorted(load('phase2_flat.json'), key=lambda r: r['N0'])
     low = [r for r in Z if r['first_zero'] < NEW_FROM]; new = [r for r in Z if r['first_zero'] >= NEW_FROM]
     Binf, Binf_se = cue_limit(C, 'flat')
@@ -115,7 +115,9 @@ def fig2_height():
         if len(new) > 1:
             for r in new:
                 e = len(str(r['first_zero'])) - 1
-                ax.text(r['N0'], r['B'] - 0.0045, 'zero #10' + str(e).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')),
+                # below the diamond, and below the a/N0 + b/N0^2 curve where that curve would cross the label
+                ylab = min(r['B'] - 0.0045, Binf - (bA[0] / r['N0'] + bA[1] / r['N0'] ** 2) - 0.0008)
+                ax.text(r['N0'], ylab, 'zero #10' + str(e).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')),
                         ha='center', va='top', color=INK2, fontsize=8.5)
     if len(new) < 2:
         x13 = n0_of_zero(1e13)

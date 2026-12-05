@@ -35,7 +35,9 @@ try {
             # near zero number 10^12: 20 runs of the precise scan (scripts\precise_1e12.ps1), 2,000,000 coils
             ((97..116 | ForEach-Object { "data\p1e12$([char]$_).csv" }) -join '+'),
             # near zero number 10^13: the same (scripts\precise_1e13.ps1), 2,000,000 coils
-            ((97..116 | ForEach-Object { "data\p1e13$([char]$_).csv" }) -join '+')
+            ((97..116 | ForEach-Object { "data\p1e13$([char]$_).csv" }) -join '+'),
+            # near zero number 10^14: the same (scripts\precise_1e14.ps1), 2,000,000 coils
+            ((97..116 | ForEach-Object { "data\p1e14$([char]$_).csv" }) -join '+')
         )
         # keep only windows whose files exist; a joined window falls back to its first part if the second is missing
         $use = @()
@@ -84,6 +86,10 @@ try {
         # the predictions made from the windows below zero number 10^13, against the window there
         if (Select-String -Path 'results\phase2_flat.json' -Pattern '"first_zero": 10000000000000' -Quiet) {
             Invoke-Step 'Test of the predictions for 10^13' @('analysis\prediction_test.py', '--window', 'results\phase2', '--test-from', '10000000000000', '--out', 'results\z1e13_test')
+        }
+        # the predictions made from the windows below zero number 10^14, against the window there
+        if (Select-String -Path 'results\phase2_flat.json' -Pattern '"first_zero": 100000000000000' -Quiet) {
+            Invoke-Step 'Test of the predictions for 10^14' @('analysis\prediction_test.py', '--window', 'results\phase2', '--test-from', '100000000000000', '--out', 'results\z1e14_test')
         }
     }
     Invoke-Step 'Figures' @('analysis\figures.py')

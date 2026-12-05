@@ -18,8 +18,9 @@ CUE limit, from the fit B = B_inf + b/N² over N ≥ 12: **B_inf = 1.8473 ± 0.0
 | 10,000,000,000 | 20.077 | 4.621 | 1.8376 ± 0.0047 | 1.8623 | 0.0097 | 0.194 | 3.90 | nan |
 | 1,000,000,000,000 | 24.475 | 5.633 | 1.8380 ± 0.0010 | 1.8498 | 0.0093 | 0.228 | 5.58 | nan |
 | 10,000,000,000,000 | 26.688 | 6.142 | 1.8403 ± 0.0011 | 1.8488 | 0.0070 | 0.186 | 4.95 | nan |
+| 100,000,000,000,000 | 28.907 | 6.653 | 1.8425 ± 0.0011 | 1.8502 | 0.0048 | 0.138 | 4.00 | nan |
 
-Zeta deficit fit d = c / N0^α: **α = 1.23 ± 0.11**, c = 0.520 (chi2/dof = 12.45/8).
+Zeta deficit fit d = c / N0^α: **α = 1.30 ± 0.11**, c = 0.621 (chi2/dof = 16.60/9).
 α ≈ 1 means zeta approaches the random-matrix value like 1/ln(t/2π); CUE itself approaches like 1/N².
-- fixed α = 1: c = 0.279, chi2 = 21.1 for 9 dof
-- fixed α = 2: c = 3.539, chi2 = 58.5 for 9 dof
+- fixed α = 1: c = 0.271, chi2 = 36.1 for 10 dof
+- fixed α = 2: c = 3.544, chi2 = 58.7 for 10 dof

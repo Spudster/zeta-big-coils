@@ -14,8 +14,9 @@ Inputs: `results\phase2_flat.json`, `results\cue.json`. CUE limit = intercept of
 | 10,000,000,000 | 100,000 | 20.077 | 2.1531 ± 0.0062 | 0.0405 |
 | 1,000,000,000,000 | 2,000,000 | 24.475 | 2.1642 ± 0.0016 | 0.0293 |
 | 10,000,000,000,000 | 2,000,000 | 26.688 | 2.1681 ± 0.0013 | 0.0255 |
+| 100,000,000,000,000 | 2,000,000 | 28.907 | 2.1724 ± 0.0015 | 0.0211 |
 
-Two windows were scanned as tests. The note's predictions for zero #10¹² were made from fits to the windows below it (section 6), and its predictions for zero #10¹³ from fits to the windows below that (section 10), each before the window there was scanned. So the fits come in that order: the windows below #10¹², the windows below #10¹³, all windows.
+3 windows were scanned as tests: those from zero #10¹² (section 6), zero #10¹³ (section 10), zero #10¹⁴ (section 11). The section named is the one of the note that recorded the predictions, each time from fits to the windows below the tested one and before the window there was scanned. So the fits come in that order: the windows below #10¹², the windows below #10¹³, the windows below #10¹⁴, all windows.
 
 ### Windows below zero #10¹² (8 windows, N0 = 9.94 to 20.08)
 
@@ -177,7 +178,7 @@ Zeta limit fitted freely (no CUE input), B = B_lim − c / N0^α:
 | 1 | 2.1886 ± 0.0034 | 0.622 | 4.78 | 6 | 0.57 | -0.0050 ± 0.0034 (-1.4σ) |
 | 2 | 2.1698 ± 0.0019 | 4.821 | 11.90 | 6 | 0.064 | -0.0237 ± 0.0020 (-11.8σ) |
 
-### All windows (10 windows, N0 = 9.94 to 26.69)
+### Windows below zero #10¹⁴ (10 windows, N0 = 9.94 to 26.69)
 
 Free α, CUE limit fixed at 2.1935 ± 0.0007 (correlated): **α = 0.90** (1σ range 0.85 to 0.95), c = 0.526, χ² = 7.50 for 8 dof
 
@@ -209,7 +210,7 @@ Zeta limit fitted freely (no CUE input), B = B_lim − c / N0^α:
 | 1 | 2.1901 ± 0.0020 | 0.630 | 8.67 | 8 | 0.37 | -0.0034 ± 0.0021 (-1.6σ) |
 | 2 | 2.1712 ± 0.0012 | 4.648 | 29.19 | 8 | 0.00029 | -0.0223 ± 0.0014 (-16.5σ) |
 
-### All windows, without zeros 1–500k (9 windows, N0 = 11.19 to 26.69)
+### Windows below zero #10¹⁴, without zeros 1–500k (9 windows, N0 = 11.19 to 26.69)
 
 Free α, CUE limit fixed at 2.1935 ± 0.0007 (correlated): **α = 0.94** (1σ range 0.88 to 1.00), c = 0.593, χ² = 6.30 for 7 dof
 
@@ -240,4 +241,68 @@ Zeta limit fitted freely (no CUE input), B = B_lim − c / N0^α:
 |---|---|---|---|---|---|---|
 | 1 | 2.1919 ± 0.0024 | 0.667 | 6.70 | 7 | 0.46 | -0.0017 ± 0.0025 (-0.7σ) |
 | 2 | 2.1733 ± 0.0013 | 5.449 | 18.70 | 7 | 0.0092 | -0.0202 ± 0.0015 (-13.5σ) |
+
+### All windows (11 windows, N0 = 9.94 to 28.91)
+
+Free α, CUE limit fixed at 2.1935 ± 0.0007 (correlated): **α = 0.95** (1σ range 0.91 to 1.00), c = 0.599, χ² = 13.08 for 9 dof
+
+| fixed α | c | χ² | dof | p-value (approx.) |
+|---|---|---|---|---|
+| 0.5 | 0.174 | 130.10 | 10 | 4.46e-23 |
+| 1 | 0.676 | 14.13 | 10 | 0.167 |
+| 1.5 | 2.313 | 124.86 | 10 | 5.21e-22 |
+| 2 | 7.422 | 319.90 | 10 | 9.59e-63 |
+
+1/N0 plus a 1/N0² correction, d = a/N0 + b/N0² (CUE limit fixed): a = 0.735 ± 0.042, b = -0.74 ± 0.50, χ² = 11.89 for 9 dof (p = 0.22)
+
+1/N0² plus a 1/N0³ correction, d = a/N0² + b/N0³ (CUE limit fixed): a = 21.32 ± 0.83, b = -153.5 ± 8.9, χ² = 23.74 for 9 dof (p = 0.0047)
+
+Extrapolated deficit under each two-term form:
+
+| at zero number | N0 | 1/N0 + 1/N0² form | 1/N0² + 1/N0³ form | difference |
+|---|---|---|---|---|
+| 10^11 | 22.27 | 0.0315 ± 0.0010 | 0.0291 ± 0.0009 | 0.0024 |
+| 10^12 | 24.48 | 0.0288 ± 0.0010 | 0.0251 ± 0.0008 | 0.0036 |
+| 10^13 | 26.69 | 0.0265 ± 0.0009 | 0.0219 ± 0.0007 | 0.0046 |
+| 10^14 | 28.91 | 0.0245 ± 0.0009 | 0.0192 ± 0.0006 | 0.0054 |
+| 10^15 | 31.13 | 0.0228 ± 0.0009 | 0.0169 ± 0.0006 | 0.0059 |
+
+Zeta limit fitted freely (no CUE input), B = B_lim − c / N0^α:
+
+| fixed α | B_lim | c | χ² | dof | p-value (approx.) | B_lim − CUE limit |
+|---|---|---|---|---|---|---|
+| 1 | 2.1925 ± 0.0017 | 0.662 | 13.82 | 9 | 0.13 | -0.0010 ± 0.0018 (-0.6σ) |
+| 2 | 2.1736 ± 0.0010 | 4.998 | 43.91 | 9 | 1.5e-06 | -0.0200 ± 0.0012 (-16.6σ) |
+
+### All windows, without zeros 1–500k (10 windows, N0 = 11.19 to 28.91)
+
+Free α, CUE limit fixed at 2.1935 ± 0.0007 (correlated): **α = 1.00** (1σ range 0.95 to 1.06), c = 0.696, χ² = 10.70 for 8 dof
+
+| fixed α | c | χ² | dof | p-value (approx.) |
+|---|---|---|---|---|
+| 0.5 | 0.167 | 102.03 | 9 | 6.12e-18 |
+| 1 | 0.690 | 10.70 | 9 | 0.297 |
+| 1.5 | 2.565 | 75.95 | 9 | 1.03e-12 |
+| 2 | 8.931 | 216.34 | 9 | 1.23e-41 |
+
+1/N0 plus a 1/N0² correction, d = a/N0 + b/N0² (CUE limit fixed): a = 0.705 ± 0.049, b = -0.22 ± 0.68, χ² = 10.60 for 8 dof (p = 0.23)
+
+1/N0² plus a 1/N0³ correction, d = a/N0² + b/N0³ (CUE limit fixed): a = 23.78 ± 1.06, b = -189.6 ± 13.2, χ² = 9.97 for 8 dof (p = 0.27)
+
+Extrapolated deficit under each two-term form:
+
+| at zero number | N0 | 1/N0 + 1/N0² form | 1/N0² + 1/N0³ form | difference |
+|---|---|---|---|---|
+| 10^11 | 22.27 | 0.0312 ± 0.0010 | 0.0308 ± 0.0010 | 0.0005 |
+| 10^12 | 24.48 | 0.0285 ± 0.0010 | 0.0268 ± 0.0009 | 0.0017 |
+| 10^13 | 26.69 | 0.0261 ± 0.0010 | 0.0234 ± 0.0008 | 0.0027 |
+| 10^14 | 28.91 | 0.0241 ± 0.0010 | 0.0206 ± 0.0007 | 0.0035 |
+| 10^15 | 31.13 | 0.0224 ± 0.0010 | 0.0182 ± 0.0007 | 0.0042 |
+
+Zeta limit fitted freely (no CUE input), B = B_lim − c / N0^α:
+
+| fixed α | B_lim | c | χ² | dof | p-value (approx.) | B_lim − CUE limit |
+|---|---|---|---|---|---|---|
+| 1 | 2.1944 ± 0.0020 | 0.704 | 10.54 | 8 | 0.23 | +0.0008 ± 0.0021 (+0.4σ) |
+| 2 | 2.1756 ± 0.0011 | 5.880 | 28.43 | 8 | 0.0004 | -0.0179 ± 0.0013 (-13.7σ) |
 

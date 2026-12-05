@@ -45,6 +45,7 @@ WINDOWS = [
     ('from #10¹⁰', [os.path.join(DATA, 'z1e10.csv')]),
     ('from #10¹²', [os.path.join(DATA, f'p1e12{c}.csv') for c in 'abcdefghijklmnopqrst']),   # analysis/precise_scan.py
     ('from #10¹³', [os.path.join(DATA, f'p1e13{c}.csv') for c in 'abcdefghijklmnopqrst']),   # the same
+    ('from #10¹⁴', [os.path.join(DATA, f'p1e14{c}.csv') for c in 'abcdefghijklmnopqrst']),   # the same
 ]
 K_LIST = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 100]
 

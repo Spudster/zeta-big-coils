@@ -4,20 +4,21 @@
 
 **Carlos Rafael Gomez Viramontes**
 
-Draft 4 · 24 November 2026 · prepared with Claude (Anthropic); see *Contributions* at the end. A shorter version for submission is in `docs/paper.md`.
+Draft 5 · 5 December 2026 · prepared with Claude (Anthropic); see *Contributions* at the end. A shorter version for submission is in `docs/paper.md`.
 
 ## Abstract
 
 Between consecutive zeros, ζ(½+it) traces a loop in the complex plane, which we call a coil. Call a coil *big* if it is longer than both of its neighbours, and let B be the average number of other coils between two consecutive big ones. Independent sizes would give exactly 2.
 
-- **Measurement.** From 8.2 million coils in ten windows between the first zero and zero number 10¹³, B rises from 2.129 to 2.168.
+- **Measurement.** From 10.2 million coils in eleven windows between the first zero and zero number 10¹⁴, B rises from 2.129 to 2.172.
 - **Benchmark.** For characteristic polynomials of random unitary matrices we measure 2.1935 ± 0.0007. Zeta is below that at every height.
 - **Where it sits.** Between 89% and 97% of B − 2 follows from two numbers: how strongly a coil's size is correlated with its neighbour's, and with its next neighbour's. The whole shortfall against random matrices sits in those two correlations.
 - **Rate, and a first test of it.** The shortfall shrinks with height N₀ = ln(t/2π). Fits to the eight windows up to zero number 10¹⁰ could not tell apart three descriptions: a 1/N₀ law with a correction, a 1/N₀² law with a large correction, and a 1/N₀² approach to a level below the random-matrix value. We wrote down what each predicts at zero number 10¹² and then scanned 2 million coils there. The measured shortfall is 0.0293 ± 0.0017. The 1/N₀ form predicted 0.0314 ± 0.0015 and is 1.0 standard errors from the measurement. The other two are 3.2 and 3.9 standard errors from it, on opposite sides.
 - **A second test.** We repeated the exercise one step higher, this time with the size of the sample fixed in advance. Fitted to nine windows, the 1/N₀ form predicted a shortfall of 0.0282 ± 0.0012 at zero number 10¹³ and the 1/N₀² form 0.0213 ± 0.0007. Two million coils there give 0.0255 ± 0.0015. The 1/N₀ form is 1.6 standard errors from the measurement and the 1/N₀² form 2.8. In both tests the measurement fell between the two forms, nearer the 1/N₀ one.
-- **A partial explanation.** The zeros of zeta are displaced from even spacing by waves, one for each prime, and none of them is slower than the wave of the prime 2. Random matrices have waves of every length. Removing from random matrices the waves that zeta cannot have accounts for 48% of the shortfall in the lowest window and 20% to 24% in the three highest, with nothing fitted to zeta, and this part falls like 1/N₀². We cannot explain the remainder. It shows no trend between N₀ = 10 and 20, where it is 0.0327 ± 0.0013. It is 0.0250 ± 0.0029 at N₀ = 24.5 and 0.0204 ± 0.0028 at N₀ = 26.7: it closes too.
-- **Controls.** The gaps between zeros, with no size information, show a shortfall of the same kind, and the slow waves do not explain that one. For the gaps it is the 1/N₀² form that predicted both test windows. For the gaps the random-matrix value can also be calculated, and the calculation (1.8470) confirms the simulation (1.8473 ± 0.0005). Two models that combine random matrices with primes, the hybrid Euler–Hadamard model and one of our own, give no definite prediction for B.
-- **A point of method.** A double-precision scan miscounts zeros near zero number 10¹², at the rare pairs of zeros that lie very close together. The two highest windows come from a scan that keeps the phases of the Riemann–Siegel sum exact.
+- **A third test, which went the other way.** One step higher again, at zero number 10¹⁴, the 1/N₀ form fitted to ten windows predicted a shortfall of 0.0253 ± 0.0010 and the 1/N₀² form 0.0191 ± 0.0006. Two million coils there give 0.0211 ± 0.0016. The 1/N₀ form is 2.5 standard errors from the measurement and the 1/N₀² form 1.3. The measurement fell between the two forms a third time, now nearer the 1/N₀² one. So the shortfall closes faster than the fitted 1/N₀ form says and more slowly than the fitted 1/N₀² form says. Fitted to all eleven windows, the 1/N₀ form with a correction still describes the data and the 1/N₀² form does not. The three tests do not settle the rate.
+- **A partial explanation.** The zeros of zeta are displaced from even spacing by waves, one for each prime, and none of them is slower than the wave of the prime 2. Random matrices have waves of every length. Removing from random matrices the waves that zeta cannot have accounts for 48% of the shortfall in the lowest window and 20% to 25% in the four highest, with nothing fitted to zeta, and this part falls like 1/N₀². We cannot explain the remainder. It shows no trend between N₀ = 10 and 20, where it is 0.0327 ± 0.0013. It is 0.0250 ± 0.0029 at N₀ = 24.5, 0.0204 ± 0.0028 at N₀ = 26.7 and 0.0151 ± 0.0028 at N₀ = 28.9: it closes too.
+- **Controls.** The gaps between zeros, with no size information, show a shortfall of the same kind, and the slow waves do not explain that one. For the gaps the 1/N₀² form predicted the first two test windows. At the third the gap shortfall was smaller than either form had said. For the gaps the random-matrix value can also be calculated, and the calculation (1.8470) confirms the simulation (1.8473 ± 0.0005). Two models that combine random matrices with primes, the hybrid Euler–Hadamard model and one of our own, give no definite prediction for B.
+- **A point of method.** A double-precision scan miscounts zeros near zero number 10¹², at the rare pairs of zeros that lie very close together. The three highest windows come from a scan that keeps the phases of the Riemann–Siegel sum exact.
 
 We found no earlier study of this statistic.
 
@@ -45,9 +46,9 @@ Nothing here bears on the Riemann hypothesis. The statistic describes zeros on t
 
 ## 2. Data and checks
 
-**Windows.** The data are 8.2 million coils in ten windows, from the first zero to zero number 10¹³ (Table 1). The N₀ of a window is the average of ln(t/2π) over its coils. The lowest window is wide in these units: it runs from N₀ ≈ 0.8 to 10.8. The others are narrow.
+**Windows.** The data are 10.2 million coils in eleven windows, from the first zero to zero number 10¹⁴ (Table 1). The N₀ of a window is the average of ln(t/2π) over its coils. The lowest window is wide in these units: it runs from N₀ ≈ 0.8 to 10.8. The others are narrow.
 
-**The two highest windows are tests.** The first eight windows were analysed first. The predictions of sections 6 and 9 were made from them, and the window from zero #10¹² was scanned afterwards to test those predictions (section 10). The window from zero #10¹³ was scanned after that, to test what the fits to the first nine windows predicted (section 11). The tables and figures show all ten windows. Where a fit or an average uses fewer, the text says which.
+**The three highest windows are tests.** The first eight windows were analysed first. The predictions of sections 6 and 9 were made from them, and the window from zero #10¹² was scanned afterwards to test those predictions (section 10). The window from zero #10¹³ was scanned after that, to test what the fits to the first nine windows predicted (section 11). The window from zero #10¹⁴ came last, as a test of what the fits to the first ten predicted (section 12). The tables and figures show all eleven windows. Where a fit or an average uses fewer, the text says which.
 
 **The scanner for the first eight windows.** Their coils come from a C# program, ZetaCoils, in the folder `ZetaCoils/` of the repository (https://github.com/Spudster/zeta-big-coils).
 - It evaluates Z(t) with the Riemann–Siegel formula and its first correction term, in double precision.
@@ -63,16 +64,16 @@ Nothing here bears on the Riemann hypothesis. The statistic describes zeros on t
 
 **Count checks.** All six ZetaCoils scans made for this note passed the count check in every chunk. The four older files were made with the same scanner; for them the comparison above confirms the numbering at the sampled zeros.
 
-**Why the two highest windows needed a different scanner.** Near zero #10¹² the terms of the Riemann–Siegel sum have phases t·ln n of about 3×10¹² radians. A double holds such a number to about 5×10⁻⁴, so the Z that ZetaCoils computes there carries rounding noise of about 10⁻³.
+**Why the three highest windows needed a different scanner.** Near zero #10¹² the terms of the Riemann–Siegel sum have phases t·ln n of about 3×10¹² radians. A double holds such a number to about 5×10⁻⁴, so the Z that ZetaCoils computes there carries rounding noise of about 10⁻³.
 - **Where it fails.** Where two zeros lie very close together, |Z| between them can be smaller than that noise, and the scanner then counts zeros that are not there. One example: the zeros #1,000,000,063,819 and #1,000,000,063,820 are 0.011 mean spacings apart, and |Z| reaches only 7×10⁻⁵ between them.
 - **How often.** ZetaCoils was run on the first 300,000 coils from zero #10¹², and its count check failed in seven chunks.
 - **A short test had not shown it.** An earlier accuracy test of ZetaCoils at this height, on 2,000 coils, had passed (`results/accuracy_1e12.md`). Pairs that close are rare, so a short test did not meet one.
 
-**The precise scan.** The ninth and tenth windows come from a second program, `analysis/precise_scan.py`. It uses the same formula with the same correction term, and removes the noise at its source:
+**The precise scan.** The ninth, tenth and eleventh windows come from a second program, `analysis/precise_scan.py`. It uses the same formula with the same correction term, and removes the noise at its source:
 - **Exact phases.** It writes t = t₀ + d, where t₀ is a whole number and d is small. It reduces t₀·ln n modulo 2π in integer arithmetic, with the logarithms stored to 120 binary places, so nothing is lost there. It takes θ(t₀) from mpmath at 50 digits. Only the small remaining part, which depends on d, is computed in double precision.
 - **A polynomial in each cell.** Within a cell of width 0.5 in t, the main sum is a Taylor polynomial with 30 terms in the offset from the middle of the cell. That makes Z cheap to evaluate on a fine grid (256 points per cell).
-- **Zeros** are sign changes on that grid, refined by bisection. Every dip of |Z| without a sign change is examined separately. There were none in the ninth window and one in the tenth, which turned out to be a close pair of zeros.
-- **Zero numbers** follow from the smooth counting function: zero number n lies near θ(t)/π = n − 3/2. A missed or doubled zero would shift every later zero by a whole unit. The mean offset of a block of 500 zeros is never larger than 0.0070 in the ninth window and 0.0060 in the tenth.
+- **Zeros** are sign changes on that grid, refined by bisection. Every dip of |Z| without a sign change is examined separately. There were none in the ninth window, one in the tenth and one in the eleventh. Each turned out to be a close pair of zeros.
+- **Zero numbers** follow from the smooth counting function: zero number n lies near θ(t)/π = n − 3/2. A missed or doubled zero would shift every later zero by a whole unit. The mean offset of a block of 500 zeros is never larger than 0.0070 in the ninth window, 0.0060 in the tenth and 0.0046 in the eleventh.
 - **Coil sizes** are measured as in ZetaCoils, at 64 equal steps in t.
 
 **Checks of the precise scan near zero #10¹²** (`results/precise_scan_1e12.md`):
@@ -86,11 +87,16 @@ Nothing here bears on the Riemann hypothesis. The statistic describes zeros on t
 - **Zeros and sizes.** For the first 48 coils of the window, a 30-digit reference was computed with mpmath. The 49 zeros agree with it to 5×10⁻⁷ and the flat lengths and reaches to 5×10⁻⁶. Those are the roundings of the data file, which holds heights to six decimals and sizes to five. All 46 coils that can be classified come out big or not big as in the reference.
 - **The zero number.** mpmath's `zetazero` finds zero number 10¹³ within 1.9×10⁻⁴ of the first zero of the scan, where the mean spacing is 0.2354. So the numbering of the window is confirmed independently of the smooth count.
 
-The 2 million coils near zero #10¹² took 37 minutes on the PC used here, and those near zero #10¹³ took 74 minutes. The number of terms in the sum grows like the square root of the height.
+**Checks of the precise scan near zero #10¹⁴** (`results/precise_scan_1e14.md`). ZetaCoils was not run at this height either:
+- **Z.** At 120 random points in the window, Z agrees with `siegelz` at 30 digits to 7.0×10⁻¹².
+- **The zero count.** In all 20 runs the sign of Z alternates from zero to zero, and the zero numbers agree with the smooth count: the mean offset of a block of 500 zeros is never larger than 0.0046.
+- **Not done at this height.** The 30-digit reference for the first 48 coils and the independent check of the zero number with `zetazero`, both made at #10¹³, were not complete when this draft was written. At this height they take several hours with mpmath. So the numbering of this window rests on the smooth count alone.
 
-**Errors.** Neighbouring coils are correlated, so the standard errors come from a moving-block bootstrap [K]: 300 resamples of blocks of 1,000 consecutive coils. The block size hardly matters: blocks of 500, 1,000 and 5,000 coils give ±0.0019, ±0.0019 and ±0.0020 for the window at #10⁸. An error from 300 resamples is itself uncertain by a few percent. For the two highest windows, sections 10 and 11 check it against the scatter between the 20 runs that make up each window.
+The 2 million coils near zero #10¹² took 37 minutes on the PC used here, those near zero #10¹³ took 74 minutes and those near zero #10¹⁴ took 203 minutes. The number of terms in the sum grows like the square root of the height.
 
-**Table 1.** B for zeta in the ten windows, for the three size measures and for the gaps (± one standard error). The last two windows come from the precise scan.
+**Errors.** Neighbouring coils are correlated, so the standard errors come from a moving-block bootstrap [K]: 300 resamples of blocks of 1,000 consecutive coils. The block size hardly matters: blocks of 500, 1,000 and 5,000 coils give ±0.0019, ±0.0019 and ±0.0020 for the window at #10⁸. An error from 300 resamples is itself uncertain by a few percent. For the three highest windows, sections 10 to 12 check it against the scatter between the 20 runs that make up each window.
+
+**Table 1.** B for zeta in the eleven windows, for the three size measures and for the gaps (± one standard error). The last three windows come from the precise scan.
 
 | First zero | Coils | Height t | N₀ | Flat length | 3D length | Reach | Gap |
 |---|---|---|---|---|---|---|---|
@@ -104,6 +110,7 @@ The 2 million coils near zero #10¹² took 37 minutes on the PC used here, and t
 | 10¹⁰ | 100,000 | 3.29×10⁹ | 20.08 | 2.1531 ± 0.0062 | 2.1507 ± 0.0062 | 2.2269 ± 0.0069 | 1.8376 ± 0.0047 |
 | 10¹² | 2,000,000 | 2.68×10¹¹ | 24.48 | 2.1642 ± 0.0016 | 2.1625 ± 0.0016 | 2.2430 ± 0.0016 | 1.8380 ± 0.0010 |
 | 10¹³ | 2,000,000 | 2.45×10¹² | 26.69 | 2.1681 ± 0.0013 | 2.1665 ± 0.0013 | 2.2474 ± 0.0015 | 1.8403 ± 0.0011 |
+| 10¹⁴ | 2,000,000 | 2.25×10¹³ | 28.91 | 2.1724 ± 0.0015 | 2.1708 ± 0.0015 | 2.2525 ± 0.0016 | 1.8425 ± 0.0011 |
 
 ## 3. The random-matrix side
 
@@ -149,24 +156,24 @@ The gap statistic is different: it approaches its limit from above, and from N =
 - **How fast it converges:** the calculated B lies 0.0260 above its limit at N = 4, 0.0034 at N = 6, 0.0010 at N = 8 and 0.00017 at N = 12.
 - **A check of the calculation:** for N = 4 the same probability was obtained a second way, by integrating the density of the four eigenangles directly. The two agree to ten digits.
 - **In words:** of three consecutive gaps, the middle one is the largest with probability 0.3512, and each outer one with probability 0.3244. For independent gaps all three would be 1/3.
-- **The tables keep the simulated limit.** The predictions tested in sections 10 and 11 were made with it. With the calculated limit every gap shortfall of zeta would be 0.0003 smaller, which is well below the error of any window.
+- **The tables keep the simulated limit.** The predictions tested in sections 10 to 12 were made with it. With the calculated limit every gap shortfall of zeta would be 0.0003 smaller, which is well below the error of any window.
 - **Only the gap version can be done this way.** The size of a coil depends on all the zeros, and we know of no formula for flat length or reach.
 
 ## 4. B at every height
 
 Table 1 and Figure 1 give the main result.
 
-- **B is above 2 and rises slowly with height.** For flat length it goes from 2.1290 ± 0.0022 at the bottom to 2.1681 ± 0.0013 at zero #10¹³.
-- **It stays below the random-matrix limit at every height.** The shortfall for flat length falls from 0.0646 in the lowest window to 0.0255 in the highest. For reach it falls from 0.0711 to 0.0296.
+- **B is above 2 and rises slowly with height.** For flat length it goes from 2.1290 ± 0.0022 at the bottom to 2.1724 ± 0.0015 at zero #10¹⁴.
+- **It stays below the random-matrix limit at every height.** The shortfall for flat length falls from 0.0646 in the lowest window to 0.0211 in the highest. For reach it falls from 0.0711 to 0.0244.
 - **The three size measures tell the same story.** Flat and 3D length differ by 0.002 to 0.004 throughout. Reach gives a higher B with the same trend.
 
 ![B for random matrices against matrix size, with zeta placed at two candidate sizes](../results/fig1_overview.png)
 
-**Figure 1.** B (flat length) for random unitary matrices against matrix size, with the ten zeta windows placed at N₀ and at the effective size of [BBLM].
+**Figure 1.** B (flat length) for random unitary matrices against matrix size, with the eleven zeta windows placed at N₀ and at the effective size of [BBLM].
 
 **Neither standard identification of zeta with a matrix size works for B** (Figure 1).
-- **Placed at N = N₀** (9.9 to 26.7), zeta lies below the random-matrix curve. Its values of B are those of matrices of size 4.8 to 7.1.
-- **Placed at the effective size N_eff of [BBLM]** (2.3 to 6.1 here), zeta lies above the curve. At those sizes the random-matrix curve gives 1.29 to 2.16. The distance shrinks quickly with height: zeta is 0.84 above the curve in the lowest window and 0.012 above it in the highest.
+- **Placed at N = N₀** (9.9 to 28.9), zeta lies below the random-matrix curve. Its values of B are those of matrices of size 4.8 to 8.1.
+- **Placed at the effective size N_eff of [BBLM]** (2.3 to 6.7 here), zeta lies above the curve. At those sizes the random-matrix curve gives 1.29 to 2.16. The distance shrinks quickly with height: zeta is 0.84 above the curve in the lowest window and 0.009 above it in the highest.
 
 This does not contradict [BBLM]. Their effective size was derived for the spacing distribution, and to leading order in an expansion that cannot be trusted at sizes as small as 2 to 6.
 
@@ -195,18 +202,19 @@ We call the resulting value of 1/p − 1 the **copula B**. It uses only two meas
 | 10¹⁰ | 20.08 | +0.2269 | +0.0911 | 0.4121 | 2.1485 ± 0.0039 | 2.1531 ± 0.0062 | 97% |
 | 10¹² | 24.48 | +0.2632 | +0.1255 | 0.4066 | 2.1582 ± 0.0009 | 2.1642 ± 0.0016 | 96% |
 | 10¹³ | 26.69 | +0.2780 | +0.1398 | 0.4043 | 2.1621 ± 0.0008 | 2.1681 ± 0.0013 | 96% |
+| 10¹⁴ | 28.91 | +0.2906 | +0.1526 | 0.4028 | 2.1648 ± 0.0009 | 2.1724 ± 0.0015 | 96% |
 
 **What the table shows:**
 - **The copula B reproduces 89% to 97% of zeta's departure from 2** for flat length, and 83% to 92% for reach. The rest comes from the log sizes not being exactly Gaussian. So B is, for the most part, a compact way of reading the short-range correlations of coil sizes. That limits how new the statistic is, and we want to be upfront about it.
 - **In random matrices ρ₁ and ρ₂ keep growing with N, but r does not.** From N = 12 to N = 96, ρ₁ goes from +0.1619 to +0.4574 and ρ₂ from −0.0158 to +0.3387, while r only moves from 0.3940 to 0.3906. Its limit, from the same kind of fit as in section 3, is r = 0.3903. So comparing ρ₁ between zeta and random matrices would mislead; r is the quantity to compare.
-- **Zeta's r is higher than the random-matrix value and falls slowly towards it:** from 0.4314 to 0.4043 for flat length, against 0.3903. For reach it falls from 0.3988 to 0.3689, against 0.3528.
+- **Zeta's r is higher than the random-matrix value and falls slowly towards it:** from 0.4314 to 0.4028 for flat length, against 0.3903. For reach it falls from 0.3988 to 0.3673, against 0.3528.
 - **This difference in r carries the whole shortfall.** The gap between the copula B of random matrices (limit 2.1867 ± 0.0007) and that of zeta is 94% to 112% of the gap in the measured B for flat length, and 88% to 115% for reach. The non-Gaussian remainder is about the same on both sides: the copula reproduces 96% of the random-matrix B − 2 for flat length.
 
 In plain terms: in zeta, the drop from a coil to its left neighbour and the drop to its right neighbour are more alike than in random matrices, by an amount that shrinks with height. This describes the shortfall precisely. It does not explain it. Section 9 explains a part of it.
 
 ## 6. How fast does the shortfall close? The first eight windows
 
-Write d(N₀) for the shortfall: the random-matrix limit minus zeta's B. We fitted several forms to the eight windows below zero #10¹² (`analysis/fit_alpha.py`). These fits were made before the ninth window existed, and this section gives them as they stood. Section 10 adds the ninth window and section 11 the tenth. The uncertainty of the random-matrix limit is the same for all windows, so it enters the fits as a shared offset, not as independent noise.
+Write d(N₀) for the shortfall: the random-matrix limit minus zeta's B. We fitted several forms to the eight windows below zero #10¹² (`analysis/fit_alpha.py`). These fits were made before the ninth window existed, and this section gives them as they stood. Section 10 adds the ninth window, section 11 the tenth and section 12 the eleventh. The uncertainty of the random-matrix limit is the same for all windows, so it enters the fits as a shared offset, not as independent noise.
 
 **Table 4.** Fits of the shortfall d(N₀) to the eight windows below zero #10¹². χ² values are followed by their degrees of freedom.
 
@@ -222,7 +230,7 @@ Write d(N₀) for the shortfall: the random-matrix limit minus zeta's B. We fitt
 
 **What the eight windows say:**
 - **A pure 1/N₀² law that ends at the random-matrix limit is ruled out.** It fits badly (χ² = 172.58 for 7 degrees of freedom, flat length).
-- **A 1/N₀² law that ends lower fits well.** With zeta's limit left free, B = L − c/N₀² fits the eight windows, but L lands 13 to 14 standard errors below the random-matrix limit. Taken alone, that looks like a reason to discard the form, because zeta is expected to reach the random-matrix value. Section 9 gives a reason to take it seriously: one identified mechanism produces a term of exactly this form, with a coefficient close to the fitted one, and what it leaves over does not change across these eight windows. The test of section 10 goes against it all the same.
+- **A 1/N₀² law that ends lower fits well.** With zeta's limit left free, B = L − c/N₀² fits the eight windows, but L lands 13 to 14 standard errors below the random-matrix limit. Taken alone, that looks like a reason to discard the form, because zeta is expected to reach the random-matrix value. Section 9 gives a reason to take it seriously: one identified mechanism produces a term of exactly this form, with a coefficient close to the fitted one, and what it leaves over does not change across these eight windows. The tests of sections 10 to 12 go against it all the same.
 - **The best single power is below 1:** α = 0.75 for flat length and 0.68 for reach.
 - **A pure 1/N₀ law is under some strain.** It is acceptable for flat length (probability 0.16) and poor for reach (0.019). Left free, its limit falls 2.8σ and 3.8σ short of the random-matrix value.
 - **A 1/N₀ law with a correction fits well.** The form a/N₀ + b/N₀², with b negative, fits as well as the free power.
@@ -239,7 +247,7 @@ The preference for the 1/N₀ form over the 1/N₀² form does depend on the low
 
 ![Zeta's B against height with two fitted forms](../results/fig2_height.png)
 
-**Figure 2.** Zeta's B (flat length) against height. The three curves are the two two-term forms of Table 4 and the two-part picture of section 9.3. All three are fitted to the eight windows below zero #10¹² and extended upwards. The diamonds are the ninth and tenth windows, which were scanned after the curves were fixed (sections 10 and 11); their errors, ±0.0016 and ±0.0013, are about the size of the symbols. The dotted curve starts at the top of the lowest window, which is wide and is plotted at its mean height.
+**Figure 2.** Zeta's B (flat length) against height. The three curves are the two two-term forms of Table 4 and the two-part picture of section 9.3. All three are fitted to the eight windows below zero #10¹² and extended upwards. The diamonds are the ninth, tenth and eleventh windows, which were scanned after the curves were fixed (sections 10 to 12); their errors, ±0.0016, ±0.0013 and ±0.0015, are about the size of the symbols. The dotted curve starts at the top of the lowest window, which is wide and is plotted at its mean height.
 
 **Summary, and three predictions.** Over the eight windows the shortfall closes about as fast as 1/N₀, that is, like 1/log t. Fits to them cannot separate three descriptions: a true 1/log t law, a 1/(log t)² law with a large correction, and a 1/(log t)² approach to a level below the random-matrix value. The three do separate higher up (Figure 2). At zero #10¹² (N₀ = 24.48) they predict these shortfalls for flat length:
 - **a/N₀ + b/N₀²:** 0.0314 ± 0.0015.
@@ -259,8 +267,8 @@ Is the shortfall a property of the sizes of the coils, or is it already present 
 **Results** (last column of Table 1, and Table 2):
 - **For gaps B is below 2,** because neighbouring gaps are anti-correlated: a long gap tends to sit next to a short one.
 - **Random matrices give 1.8473 ± 0.0005,** approached from above (1.8785 at N = 4, 1.8523 at N = 5). A direct calculation gives 1.8470 for the limit (section 3).
-- **Zeta is below that at every height:** from 1.8190 ± 0.0016 at the bottom to 1.8403 ± 0.0011 at #10¹³. The shortfall falls from 0.0283 to 0.0070.
-- **The correlations show the same pattern as for coil sizes.** Zeta's r falls from 0.6065 to 0.5924, towards the random-matrix value 0.5889, and the copula carries 76% to 112% of the shortfall.
+- **Zeta is below that at every height:** from 1.8190 ± 0.0016 at the bottom to 1.8425 ± 0.0011 at #10¹⁴. The shortfall falls from 0.0283 to 0.0048.
+- **The correlations show the same pattern as for coil sizes.** Zeta's r falls from 0.6065 to 0.5917, towards the random-matrix value 0.5889, and the copula carries 76% to 112% of the shortfall.
 
 **How it closes.** The same fits as in section 6, to the eight windows below zero #10¹², give:
 - **Free power:** α = 0.97 (0.82 to 1.12), χ² = 6.97 / 6.
@@ -269,15 +277,15 @@ Is the shortfall a property of the sizes of the coils, or is it already present 
 - **a/N₀ + b/N₀²:** a = 0.310 ± 0.049, b = −0.21 ± 0.57, χ² = 6.87 / 6.
 - **a/N₀² + b/N₀³:** a = 7.85 ± 0.70, b = −50.3 ± 7.6, χ² = 3.80 / 6. This is the best fit, again with a large correction.
 
-Sections 10 and 11 compare the two-term forms with the ninth and the tenth window.
+Sections 10 to 12 compare the two-term forms with the ninth, the tenth and the eleventh window.
 
 ![Shortfall for coil sizes and for gaps against height](../results/fig3_deficits.png)
 
-**Figure 3.** The shortfall below the random-matrix limit for coil sizes (flat length) and for the gaps in the ten windows, on logarithmic scales, with reference slopes.
+**Figure 3.** The shortfall below the random-matrix limit for coil sizes (flat length) and for the gaps in the eleven windows, on logarithmic scales, with reference slopes.
 
 **What the control shows:**
 - **The shortfall is not specific to the sizes of the coils.** The positions of the zeros alone produce one of the same kind, and it also closes slowly. Whatever causes it is at least partly in the statistics of the zeros themselves.
-- **The size of the coils adds to it.** The shortfall for flat length is 2 to 4 times the one for gaps, and over the eight windows it closes somewhat more slowly (α = 0.75 against 0.97). The two ranges for α barely overlap, so on eight windows this is suggestive, not established. With all ten windows the single powers are 0.90 (0.85 to 0.95) for flat length and 1.27 (1.18 to 1.37) for the gaps, and the two ranges are well apart (section 11). Section 9.3 finds one difference between the two: slow waves in the positions of the zeros matter for the coil sizes and hardly at all for the gaps.
+- **The size of the coils adds to it.** The shortfall for flat length is 2 to 4 times the one for gaps, and over the eight windows it closes somewhat more slowly (α = 0.75 against 0.97). The two ranges for α barely overlap, so on eight windows this is suggestive, not established. With all eleven windows the single powers are 0.95 (0.91 to 1.00) for flat length and 1.35 (1.27 to 1.45) for the gaps, and the two ranges are well apart (section 12). Section 9.3 finds one difference between the two: slow waves in the positions of the zeros matter for the coil sizes and hardly at all for the gaps.
 - **The effective matrix size does not describe the gap statistic either.** Random matrices approach their limit from above, zeta from below.
 
 ## 8. The hybrid Euler–Hadamard model
@@ -316,7 +324,7 @@ Zeta's values are interpolated between the neighbouring windows of Table 1.
 
 ## 9. Where the shortfall comes from: waves in the positions of the zeros
 
-Four experiments on the zeros themselves. The third gives a partial explanation of the shortfall; the fourth is a model that failed. They were first made on the eight windows below zero #10¹², and the conclusions drawn then are marked as such. The tables include the two windows scanned later.
+Four experiments on the zeros themselves. The third gives a partial explanation of the shortfall; the fourth is a model that failed. They were first made on the eight windows below zero #10¹², and the conclusions drawn then are marked as such. The tables include the three windows scanned later.
 
 **Tool 1: coils rebuilt from the zeros.** Z(t) is fixed by its zeros, so the size of a coil can be rebuilt from the zeros around it. We use unfolded positions x = θ(t)/π, in which consecutive zeros are one unit apart on average. For coil k we keep the K zeros on each side of it and replace all the others by a uniform background of density 1:
 
@@ -325,34 +333,35 @@ log |F(u)| = Σ log |u − xⱼ| − (u − a)(log(u − a) − 1) − (b − u)
 where the sum runs over the zeros j = k − K, …, k + 1 + K, a is half a unit below the lowest of them and b is half a unit above the highest. The reach of a coil is the largest |F| on it, and its flat length is the length of the curve F(u)·e^(−iπu). A coil and its two neighbours are always rebuilt from the same set of zeros. The same construction is applied to the eigenangles of random unitary matrices of size 256 (about a million coils).
 
 - **It reproduces B.** With K = 100 the rebuilt B agrees with the true one to within 0.002 in every window and for random matrices, and 99.9% of the coils come out big or not big as they do with the true flat lengths (`results/zeros_only.md`).
-- **A detail for the two highest windows.** At those heights a double cannot hold t to the six decimals of the data files. So there the unfolded positions are summed up from the unfolded gaps in the files, which are accurate to 5×10⁻⁷ each.
+- **At K = 64, the depth used in sections 9.2 and 9.3, it is less exact in the eleventh window.** There the rebuilt B is 2.1754 and the true one 2.1724. In the ten lower windows the two differ by 0.0017 at most. So for the eleventh window the shortfall and the remainder on rebuilt coils run low, and section 12 gives the remainder on the true values of B as well.
+- **A detail for the three highest windows.** At those heights a double cannot hold t to the six decimals of the data files. So there the unfolded positions are summed up from the unfolded gaps in the files, which are accurate to 5×10⁻⁷ each.
 
 **Tool 2: waves.** Write the unfolded zeros as xₙ = n + uₙ. The displacement uₙ says how far zero n sits from perfectly even spacing. Up to a constant it is minus the fluctuating part of the function that counts the zeros, and that is, formally, a sum of oscillations with one term for each prime power pᵏ [BeK, equation 2.6]:
 
 uₙ ≈ constant + (1/π) Σ sin(k·γₙ·log p) / (k·p^(k/2)).
 
-Counted in zeros, the term of pᵏ is a wave with k·log p / N₀ cycles per zero. The slowest wave belongs to the prime 2: one cycle every N₀/log 2 zeros, which is 14 to 39 zeros over our heights.
+Counted in zeros, the term of pᵏ is a wave with k·log p / N₀ cycles per zero. The slowest wave belongs to the prime 2: one cycle every N₀/log 2 zeros, which is 14 to 42 zeros over our heights.
 
-- **Zeta's zeros carry no wave slower than that of the prime 2. The eigenangles of a random matrix carry waves of every length.** This difference is known (section 12); the experiments below measure what it does to B.
+- **Zeta's zeros carry no wave slower than that of the prime 2. The eigenangles of a random matrix carry waves of every length.** This difference is known (section 13); the experiments below measure what it does to B.
 - **How the waves are separated.** We take the Fourier transform of the sequence uₙ and remove every component below a chosen frequency ν_c, in cycles per zero. For zeta at height N₀, that removes the push of all prime powers below e^(ν_c·N₀). The same filter is always applied to zeta and to random matrices, because filtering zeta alone would prove nothing: any point set becomes more regular when its slow waves are removed.
 - **A check of the formula.** The part of zeta's uₙ slower than 0.1 cycles per zero has a correlation of 0.978 to 0.990 with the prime sum over the matching prime powers. The exception is one window with 0.893, where the wave of the prime 3 lies on the cut. For 0.2 cycles per zero the correlation is 0.917 to 0.975 (`results/spectral_filter.md`).
 
 ### 9.1 The shortfall is short-range
 
-**Table 6.** The shortfall (random matrices minus zeta, B from rebuilt flat length) when each coil is rebuilt from K zeros on each side, for six of the ten windows. For comparison, the true shortfalls of section 4 for these six windows are 0.0646, 0.0506, 0.0464, 0.0381, 0.0293 and 0.0255.
+**Table 6.** The shortfall (random matrices minus zeta, B from rebuilt flat length) when each coil is rebuilt from K zeros on each side, for seven of the eleven windows. For comparison, the true shortfalls of section 4 for these seven windows are 0.0646, 0.0506, 0.0464, 0.0381, 0.0293, 0.0255 and 0.0211.
 
-| K | Zeros 1–500k | From #10⁷ | From #10⁸ | From #10⁹ | From #10¹² | From #10¹³ |
-|---|---|---|---|---|---|---|
-| 1 | 0.0352 ± 0.0045 | 0.0253 ± 0.0040 | 0.0215 ± 0.0041 | 0.0193 ± 0.0057 | 0.0133 ± 0.0035 | 0.0080 ± 0.0035 |
-| 2 | 0.0537 ± 0.0040 | 0.0451 ± 0.0035 | 0.0400 ± 0.0036 | 0.0290 ± 0.0052 | 0.0225 ± 0.0032 | 0.0181 ± 0.0032 |
-| 4 | 0.0534 ± 0.0034 | 0.0451 ± 0.0030 | 0.0435 ± 0.0031 | 0.0339 ± 0.0047 | 0.0273 ± 0.0027 | 0.0216 ± 0.0026 |
-| 8 | 0.0566 ± 0.0032 | 0.0444 ± 0.0028 | 0.0400 ± 0.0030 | 0.0326 ± 0.0044 | 0.0258 ± 0.0026 | 0.0212 ± 0.0025 |
-| 16 | 0.0677 ± 0.0032 | 0.0520 ± 0.0029 | 0.0471 ± 0.0030 | 0.0373 ± 0.0044 | 0.0271 ± 0.0026 | 0.0238 ± 0.0026 |
-| 64 | 0.0632 ± 0.0031 | 0.0492 ± 0.0028 | 0.0444 ± 0.0029 | 0.0389 ± 0.0042 | 0.0291 ± 0.0026 | 0.0241 ± 0.0026 |
-| 100 | 0.0630 ± 0.0031 | 0.0517 ± 0.0027 | 0.0451 ± 0.0029 | 0.0378 ± 0.0041 | 0.0286 ± 0.0025 | 0.0247 ± 0.0025 |
+| K | Zeros 1–500k | From #10⁷ | From #10⁸ | From #10⁹ | From #10¹² | From #10¹³ | From #10¹⁴ |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.0352 ± 0.0045 | 0.0253 ± 0.0040 | 0.0215 ± 0.0041 | 0.0193 ± 0.0057 | 0.0133 ± 0.0035 | 0.0080 ± 0.0035 | 0.0064 ± 0.0035 |
+| 2 | 0.0537 ± 0.0040 | 0.0451 ± 0.0035 | 0.0400 ± 0.0036 | 0.0290 ± 0.0052 | 0.0225 ± 0.0032 | 0.0181 ± 0.0032 | 0.0146 ± 0.0032 |
+| 4 | 0.0534 ± 0.0034 | 0.0451 ± 0.0030 | 0.0435 ± 0.0031 | 0.0339 ± 0.0047 | 0.0273 ± 0.0027 | 0.0216 ± 0.0026 | 0.0186 ± 0.0026 |
+| 8 | 0.0566 ± 0.0032 | 0.0444 ± 0.0028 | 0.0400 ± 0.0030 | 0.0326 ± 0.0044 | 0.0258 ± 0.0026 | 0.0212 ± 0.0025 | 0.0179 ± 0.0026 |
+| 16 | 0.0677 ± 0.0032 | 0.0520 ± 0.0029 | 0.0471 ± 0.0030 | 0.0373 ± 0.0044 | 0.0271 ± 0.0026 | 0.0238 ± 0.0026 | 0.0199 ± 0.0026 |
+| 64 | 0.0632 ± 0.0031 | 0.0492 ± 0.0028 | 0.0444 ± 0.0029 | 0.0389 ± 0.0042 | 0.0291 ± 0.0026 | 0.0241 ± 0.0026 | 0.0173 ± 0.0026 |
+| 100 | 0.0630 ± 0.0031 | 0.0517 ± 0.0027 | 0.0451 ± 0.0029 | 0.0378 ± 0.0041 | 0.0286 ± 0.0025 | 0.0247 ± 0.0025 | 0.0203 ± 0.0025 |
 
-- **About half of the shortfall is visible in four zeros.** K = 1 uses only the four zeros that bound a coil and its two neighbours. Averaged over all ten windows it gives 46% of the true shortfall.
-- **With K = 2 to 8 it is 83% to 90%, and from K = 12 on it is all there** (96% to 99%, again averaged over the windows).
+- **About half of the shortfall is visible in four zeros.** K = 1 uses only the four zeros that bound a coil and its two neighbours. Averaged over all eleven windows it gives 45% of the true shortfall.
+- **With K = 2 to 8 it is 81% to 90%, and from K = 12 on it is all there** (96% to 99%, again averaged over the windows).
 - **A caution about small K.** With few zeros the rebuilt B is itself far from the true one (2.3506 for random matrices at K = 1, against 2.1935). So the first rows compare two distorted statistics. They show that zeta and random matrices already differ in the nearest zeros. They do not show how B is built up.
 - **The prime waves are visible in the rebuilding.** Between K = 12 and K = 100 the rebuilt B of random matrices moves by 0.0026, while zeta's moves up and down by 0.0037 to 0.0140, depending on the window. A plausible reason is that the edge of the rebuilding window cuts through the long waves of the smallest primes.
 
@@ -360,10 +369,10 @@ Counted in zeros, the term of pᵏ is a wave with k·log p / N₀ cycles per zer
 
 Here the same waves are removed from zeta and from random matrices, and B is computed from coils rebuilt (K = 64) from the filtered points (`results/spectral_filter.md`).
 
-- **Below the prime-2 wave, zeta has nothing to remove.** The cut ν_c = 0.03 lies below the prime-2 wave in the eight lower windows, and there zeta's B changes by at most 0.0004. In the two highest windows the prime-2 wave lies at 0.028 and 0.026 cycles per zero, just below that cut. There the filter removes it, and zeta's B changes by up to 0.0063. The B of random matrices falls from 2.1964 to 2.1892.
-- **With the slower waves removed from both, little of the shortfall is left.** Averaged over the ten windows, the difference between random matrices and zeta is 0.0473 before filtering. It is 0.0080 with everything slower than 0.2 cycles per zero removed, 0.0032 with 0.25 and 0.0027 with 0.3. So more than 80% of the shortfall is carried by waves longer than five zero spacings, and more than 90% by waves longer than four.
-- **A correction is included in those three numbers.** A matrix of size 256 has waves only at multiples of 1/256 cycles per zero, so its cut cannot be placed exactly at ν_c, and B falls steeply with the cut. The numbers above move the random-matrix value to the exact cut by interpolation. Without that step they would be 0.0046, 0.0094 and 0.0066 (`results/spectral_filter.md`, "The cut on the CUE side").
-- **Single primes matter.** At a given cut the difference jumps from window to window by much more than its statistical error (for ν_c = 0.1 it ranges from 0.0149 to 0.0509). The reason is that the wave of one small prime falls just above the cut in one window and just below it in the next.
+- **Below the prime-2 wave, zeta has nothing to remove.** The cut ν_c = 0.03 lies below the prime-2 wave in the eight lower windows, and there zeta's B changes by at most 0.0004. In the three highest windows the prime-2 wave lies at 0.028, 0.026 and 0.024 cycles per zero, just below that cut. There the filter removes it, and zeta's B changes by up to 0.0063. The B of random matrices falls from 2.1964 to 2.1892.
+- **With the slower waves removed from both, little of the shortfall is left.** Averaged over the eleven windows, the difference between random matrices and zeta is 0.0449 before filtering. It is 0.0074 with everything slower than 0.2 cycles per zero removed, 0.0031 with 0.25 and 0.0026 with 0.3. So more than 80% of the shortfall is carried by waves longer than five zero spacings, and more than 90% by waves longer than four.
+- **A correction is included in those three numbers.** A matrix of size 256 has waves only at multiples of 1/256 cycles per zero, so its cut cannot be placed exactly at ν_c, and B falls steeply with the cut. The numbers above move the random-matrix value to the exact cut by interpolation. Without that step they would be 0.0040, 0.0093 and 0.0065 (`results/spectral_filter.md`, "The cut on the CUE side").
+- **Single primes matter.** At a given cut the difference jumps from window to window by much more than its statistical error (for ν_c = 0.1 it ranges from 0.0096 to 0.0509). The reason is that the wave of one small prime falls just above the cut in one window and just below it in the next.
 
 Sections 9.1 and 9.2 do not contradict each other. A wave many zeros long tilts the sizes of neighbouring coils, and a tilt can be seen in a handful of zeros.
 
@@ -372,7 +381,7 @@ Sections 9.1 and 9.2 do not contradict each other. A wave many zeros long tilts 
 The cleanest cut removes from random matrices exactly what zeta lacks: every wave slower than the wave of the prime 2. For each window we put the cut at 0.98·log 2 / N₀, with N₀ taken at the top of the window so that the cut lies below the prime-2 wave throughout, and removed those waves from the random matrices only (`analysis/slow_wave_cut.py`).
 
 - **A built-in check.** The same cut applied to zeta should change nothing. It changes zeta's B by at most 0.0006 in any window.
-- **Placing the cut on the random-matrix side.** A matrix of size 256 has waves only at multiples of 1/256 cycles per zero, so only a whole number of them can be removed. We measured B with the 6, 7, …, 16 slowest waves removed and, for each window, interpolated between the two neighbouring values.
+- **Placing the cut on the random-matrix side.** A matrix of size 256 has waves only at multiples of 1/256 cycles per zero, so only a whole number of them can be removed. We measured B with the 5, 6, …, 16 slowest waves removed and, for each window, interpolated between the two neighbouring values.
 
 **Table 7.** The shortfall split in two, with B from rebuilt flat length (K = 64). Random matrices with all their waves give 2.1953 ± 0.0025. N₀ differs slightly from Table 1 because 3,000 coils are dropped at each end of a window.
 
@@ -388,42 +397,43 @@ The cleanest cut removes from random matrices exactly what zeta lacks: every wav
 | 10¹⁰ | 20.08 | 0.0338 | 2.1542 ± 0.0069 | 2.1872 ± 0.0024 | 0.0412 | 0.0081 ± 0.0010 | 20% | 0.0330 ± 0.0073 |
 | 10¹² | 24.48 | 0.0278 | 2.1637 ± 0.0015 | 2.1888 ± 0.0024 | 0.0316 | 0.0065 ± 0.0008 | 21% | 0.0250 ± 0.0029 |
 | 10¹³ | 26.69 | 0.0255 | 2.1686 ± 0.0015 | 2.1891 ± 0.0023 | 0.0267 | 0.0063 ± 0.0008 | 24% | 0.0204 ± 0.0028 |
+| 10¹⁴ | 28.91 | 0.0235 | 2.1752 ± 0.0015 | 2.1903 ± 0.0023 | 0.0201 | 0.0050 ± 0.0008 | 25% | 0.0151 ± 0.0028 |
 
 ![Random matrices with and without their slow waves, against zeta](../results/fig5_slow_waves.png)
 
 **Figure 5.** B from rebuilt flat length for random matrices, for random matrices without the waves slower than the prime-2 wave, and for zeta.
 
 **What the table shows:**
-- **One identified difference accounts for 48% of the shortfall in the lowest window and 20% to 24% in the three highest.** Nothing in this part is fitted to zeta. It follows from the random-matrix simulation and from where the prime-2 wave lies.
-- **This part falls like 1/N₀².** Over the eleven measured cuts it follows 7.92 × (cut)² to within 0.0012, and the cut is proportional to 1/N₀. That makes it 3.66/N₀².
-- **In the two highest windows this part is near the limit of what the simulation resolves.** There the cut removes only six or seven waves of the matrices of size 256, and the measured parts, 0.0065 ± 0.0008 and 0.0063 ± 0.0008, scatter around that law by about their errors. So the shares of 21% and 24% are uncertain by a few percentage points, and the small rise between them means nothing.
+- **One identified difference accounts for 48% of the shortfall in the lowest window and 20% to 25% in the four highest.** Nothing in this part is fitted to zeta. It follows from the random-matrix simulation and from where the prime-2 wave lies.
+- **This part falls like 1/N₀².** Over the twelve measured cuts it follows 7.92 × (cut)² to within 0.0012, and the cut is proportional to 1/N₀. That makes it 3.66/N₀².
+- **In the three highest windows this part is near the limit of what the simulation resolves.** There the cut removes only five to seven waves of the matrices of size 256, and the measured parts, 0.0065 ± 0.0008, 0.0063 ± 0.0008 and 0.0050 ± 0.0008, scatter around that law by about their errors. So the shares of 21%, 24% and 25% are uncertain by a few percentage points, and the small rise from one to the next means nothing.
 - **In the eight windows below zero #10¹² the remainder shows no trend.** Its weighted mean is 0.0327 ± 0.0013, and a constant fits all eight (χ² = 2.7 for 7 degrees of freedom). A fit of the form N₀^(−β) gives β = 0.14 ± 0.20. On those windows alone, a decay like 1/N₀, which is β = 1, was excluded by about four standard errors, and a slow decay, with β up to about 0.5, was not. So over those windows the measured change of the shortfall with height comes from the explained part.
-- **In the two windows scanned later the remainder is lower:** 0.0250 ± 0.0029 at zero #10¹² and 0.0204 ± 0.0028 at zero #10¹³. Sections 10 and 11 show that the drop is significant, and why the level stretch below it did not mean a constant.
+- **In the three windows scanned later the remainder is lower:** 0.0250 ± 0.0029 at zero #10¹², 0.0204 ± 0.0028 at zero #10¹³ and 0.0151 ± 0.0028 at zero #10¹⁴. Sections 10 to 12 show that the drop is significant, and why the level stretch below it did not mean a constant.
 
-**The same picture on the true values of B.** Table 7 uses rebuilt coils. With the scanner's values of Table 1, B plus the slow-wave part of its window is the same number in each of the eight lower windows: 2.1624 ± 0.0015 (χ² = 3.7 for 7 degrees of freedom). That level lies 0.0312 ± 0.0016 below the random-matrix limit. In the ninth window the sum is 2.1708 and in the tenth 2.1744.
+**The same picture on the true values of B.** Table 7 uses rebuilt coils. With the scanner's values of Table 1, B plus the slow-wave part of its window is the same number in each of the eight lower windows: 2.1624 ± 0.0015 (χ² = 3.7 for 7 degrees of freedom). That level lies 0.0312 ± 0.0016 below the random-matrix limit. In the ninth window the sum is 2.1708, in the tenth 2.1744 and in the eleventh 2.1774.
 
-**Agreement with a fit that knew none of this.** In Table 4 the form B = L − c/N₀², fitted to the eight windows with a free level, gave L = 2.1607 ± 0.0024 and c = 3.19 for flat length. The values derived here are 2.1624 ± 0.0015 and 3.41. (This coefficient is the one that goes with the mean N₀ of each window, as in that fit. The 3.66 above goes with the top of each window, and the two differ because the lowest window is wide.) This agreement made the two-part picture look stronger than it was. Both describe the eight windows, and both miss the two windows scanned later (sections 10 and 11).
+**Agreement with a fit that knew none of this.** In Table 4 the form B = L − c/N₀², fitted to the eight windows with a free level, gave L = 2.1607 ± 0.0024 and c = 3.19 for flat length. The values derived here are 2.1624 ± 0.0015 and 3.42. (This coefficient is the one that goes with the mean N₀ of each window, as in that fit. The 3.66 above goes with the top of each window, and the two differ because the lowest window is wide.) This agreement made the two-part picture look stronger than it was. Both describe the eight windows, and both miss the three windows scanned later (sections 10 to 12).
 
 **Reach and gaps:**
-- **Reach gives the same picture, less cleanly.** The slow-wave part is 59% of the shortfall in the lowest window and 18% in the highest. Over the eight lower windows the remainder is 0.0324 ± 0.0014 and a constant fits it (χ² = 5.2 for 7), but the fitted trend points upwards: β = −0.35 ± 0.22. In the ninth window it is 0.0285 ± 0.0029 and in the tenth 0.0245 ± 0.0029. The level on the true values of the eight windows is 2.2451 ± 0.0016 and the coefficient 4.42, against 2.2379 ± 0.0026 and 3.26 from the fit of Table 4. That agreement is poorer than for flat length.
-- **The gaps are different.** The slow waves account for 5% of the gap shortfall at most (0.0012 of 0.0263 in the lowest window). Nearly all of it is remainder, and for the gaps the remainder shrinks with height throughout: β = 0.97 ± 0.27 over the eight lower windows and 1.22 ± 0.22 over all ten, where a constant is rejected (χ² = 71.0 for 9 degrees of freedom).
+- **Reach gives the same picture, less cleanly.** The slow-wave part is 59% of the shortfall in the lowest window and 18% to 22% in the four highest. Over the eight lower windows the remainder is 0.0324 ± 0.0014 and a constant fits it (χ² = 5.2 for 7), but the fitted trend points upwards: β = −0.35 ± 0.22. In the ninth window it is 0.0285 ± 0.0029, in the tenth 0.0245 ± 0.0029 and in the eleventh 0.0164 ± 0.0030. The level on the true values of the eight windows is 2.2451 ± 0.0016 and the coefficient 4.41, against 2.2379 ± 0.0026 and 3.26 from the fit of Table 4. That agreement is poorer than for flat length.
+- **The gaps are different.** The slow waves account for 5% of the gap shortfall at most (0.0012 of 0.0263 in the lowest window). Nearly all of it is remainder, and for the gaps the remainder shrinks with height throughout: β = 0.97 ± 0.27 over the eight lower windows and 1.28 ± 0.21 over all eleven, where a constant is rejected (χ² = 97.7 for 10 degrees of freedom).
 
 **A way to read the slow-wave part.** A slow wave in the positions of the zeros comes with a slow wave in the size of Z. Across three neighbouring coils such a wave is a tilt: one neighbour is raised and the other lowered. A tilt makes it less likely that the middle coil is the largest of the three, so it lowers the fraction of big coils and raises B. Random matrices get such tilts from waves of every length. Zeta gets none from waves longer than that of the prime 2, so its B is lower. The same reasoning says the gaps should hardly be affected, because a slow wave shifts neighbouring gaps by almost the same amount, and that is what the gaps show. This reading is consistent with the direction of the effect, with its growth as the square of the cut, and with the gaps. We have not tested it beyond that.
 
-**What it predicted higher up.** If the remainder had stayed where it was, the shortfall at zero #10¹² would have been 0.0377 ± 0.0016 for flat length and 0.0390 ± 0.0018 for reach. This is the third prediction of section 6. Section 10 shows that it failed, and section 11 that it fails by more one step higher.
+**What it predicted higher up.** If the remainder had stayed where it was, the shortfall at zero #10¹² would have been 0.0377 ± 0.0016 for flat length and 0.0390 ± 0.0018 for reach. This is the third prediction of section 6. Section 10 shows that it failed, and sections 11 and 12 that it fails by more with each step higher.
 
 ### 9.4 A model that failed
 
 If zeta is a random matrix whose slow waves have been replaced by prime waves, one could try to build it that way. We took random-matrix eigenangles, removed every wave slower than a split frequency ν_c, and put in the waves of the formula above for the prime powers below e^(ν_c·N₀), with an independent random phase for each prime (`analysis/prime_transplant.py`). Unlike the hybrid model of section 8, this changes the zeros themselves, and the coil sizes follow from the zeros.
 
-- **Its B depends on where the split is put.** In the window from #10⁸, where zeta has 2.1482 (rebuilt), the model gives 2.1498, 2.1504, 2.1095 and 2.0735 for splits at 0.15, 0.2, 0.25 and 0.3 cycles per zero. The other windows behave alike (`results/prime_transplant.md`). In the ninth, where zeta has 2.1637, the model gives 2.1694, 2.1518, 2.1260 and 2.0819. In the tenth, where zeta has 2.1686, it gives 2.1757, 2.1538, 2.1303 and 2.0835. A sound model would not depend on the split.
+- **Its B depends on where the split is put.** In the window from #10⁸, where zeta has 2.1482 (rebuilt), the model gives 2.1498, 2.1504, 2.1095 and 2.0735 for splits at 0.15, 0.2, 0.25 and 0.3 cycles per zero. The other windows behave alike (`results/prime_transplant.md`). In the ninth, where zeta has 2.1637, the model gives 2.1694, 2.1518, 2.1260 and 2.0819. In the tenth, where zeta has 2.1686, it gives 2.1757, 2.1538, 2.1303 and 2.0835. In the eleventh, where zeta has 2.1752, it gives 2.1811, 2.1596, 2.1320 and 2.0921. A sound model would not depend on the split.
 - **A control shows why.** Replacing the slow waves of each matrix by the slow waves of a different matrix, with no primes involved, already changes B: from 2.1964 to 2.2146, 2.2332, 2.2330 and 2.2358 for the same four splits. In a random matrix the slow and the fast waves are not independent of each other, and the model treats them as if they were.
 - **So this is a negative result.** The agreement near a split of 0.15 to 0.2 is tuning, as with X in section 8.
 
 ### 9.5 What is and is not established
 
 - **Established:** the shortfall is short-range (9.1); most of it is carried by waves longer than five spacings (9.2); a part of it, about half at the bottom of our range and between a fifth and a quarter at the top, is the effect of waves that random matrices have and zeta cannot have, and that part falls like 1/N₀² (9.3).
-- **Corrected by the two later windows: the remainder is not constant.** It is level between N₀ = 10 and 20, lower at N₀ = 24.5 and lower again at N₀ = 26.7 (9.3 and sections 10 and 11). An earlier draft left open whether it closes. It does.
+- **Corrected by the three later windows: the remainder is not constant.** It is level between N₀ = 10 and 20, lower at N₀ = 24.5, lower again at N₀ = 26.7 and lower again at N₀ = 28.9 (9.3 and sections 10 to 12). An earlier draft left open whether it closes. It does.
 - **Not known: what the remainder is, and by what law it shrinks.** By 9.2 it sits mostly in the waves between the prime-2 wave and about 0.25 cycles per zero. There zeta has a few separate prime waves where a random matrix has a continuous range of them.
 
 ## 10. The test near zero #10¹²
@@ -613,7 +623,114 @@ The error of each difference combines the error of the tested window with the er
 
 **The plan, should that window be scanned:** 2,000,000 coils from zero #10¹⁴ on, in 20 runs of 100,000, with the precise scan (`scripts/precise_1e14.ps1`), not extended or cut. The comparison is the one of Table 10. For the coil sizes the two forms would lie about four standard errors apart. The scan would take about four hours on the PC used here.
 
-## 12. Related work
+Everything in this section up to here stood in the previous draft. Section 12 reports the test.
+
+## 12. The third test, near zero #10¹⁴
+
+Section 11 ended with two predictions each for flat length, reach and the gaps at zero #10¹⁴, and with a plan for the window there. This section reports that test (`analysis/prediction_test.py`, `results/z1e14_test.md`).
+
+**What was fixed beforehand:**
+- **The predictions.** They are listed at the end of section 11. The script recomputes them from the ten windows below zero #10¹⁴ alone, so the tested window cannot enter them.
+- **The sample.** 2,000,000 coils from zero #10¹⁴, in 20 runs of 100,000.
+- **Where both were recorded.** They stood in draft 4 of this note (24 November 2026). That draft was in the public repository before the scan.
+
+**What was changed:** nothing. The window was scanned at the planned size.
+- **The scan was started three times.** The first start was stopped by hand after eight minutes. The second ended after six minutes, for a reason we did not establish. Neither had written a data file, and no value of B had been seen. The third start ran through.
+- **What had been seen before the test was computed:** the B of each of the 20 runs, which the scan's own summary lists (`results/precise_scan_1e14.md`).
+
+**Table 12.** Zeta's B at zero #10¹⁴ (N₀ = 28.91) against the two predictions. The columns are those of Table 10. The last column repeats the comparison with both forms fitted without the lowest window, that is, to nine windows. Those were not the announced predictions.
+
+| Size | Description | Predicted B | Measured minus predicted B | Same, fitted without the lowest window |
+|---|---|---|---|---|
+| Flat length | measured B = 2.1724 ± 0.0015 | | | |
+| | a/N₀ + b/N₀² | 2.1682 | +0.0042 ± 0.0017 (+2.5) | +0.0039 ± 0.0017 (+2.3) |
+| | a/N₀² + b/N₀³ | 2.1745 | −0.0021 ± 0.0016 (−1.3) | −0.0006 ± 0.0016 (−0.3) |
+| | no shortfall at all | 2.1935 | −0.0211 ± 0.0016 (−12.9) | |
+| Reach | measured B = 2.2525 ± 0.0016 | | | |
+| | a/N₀ + b/N₀² | 2.2475 | +0.0051 ± 0.0018 (+2.8) | +0.0047 ± 0.0018 (+2.5) |
+| | a/N₀² + b/N₀³ | 2.2550 | −0.0024 ± 0.0017 (−1.4) | −0.0007 ± 0.0017 (−0.4) |
+| | no shortfall at all | 2.2770 | −0.0244 ± 0.0017 (−14.1) | |
+| Gaps | measured B = 1.8425 ± 0.0011 | | | |
+| | a/N₀ + b/N₀² | 1.8390 | +0.0035 ± 0.0013 (+2.8) | +0.0028 ± 0.0013 (+2.2) |
+| | a/N₀² + b/N₀³ | 1.8402 | +0.0024 ± 0.0012 (+2.0) | +0.0022 ± 0.0012 (+1.8) |
+| | no shortfall at all | 1.8473 | −0.0048 ± 0.0012 (−3.9) | |
+
+The error of each difference combines the error of the tested window with the error of the prediction, as in Table 8.
+
+![The two forms fitted to ten windows, and the eleventh window](../results/fig7_third_test.png)
+
+**Figure 7.** The third test for flat length. The two curves are the two-term forms fitted to the ten windows below zero #10¹⁴, and the grey bands are the standard errors of what they predict. The diamond is the eleventh window, scanned afterwards. Only the upper heights are shown.
+
+**What the third test shows for the coil sizes:**
+- **The shortfall is still there, and it has shrunk again.** At N₀ = 28.91 it is 0.0211 ± 0.0016 for flat length, 13 standard errors from zero. From the tenth window to the eleventh, B rose by 0.0043 ± 0.0020 for flat length and by 0.0052 ± 0.0022 for reach.
+- **This time the 1/N₀ form misses.** The measured B is 2.5 standard errors above its prediction for flat length and 2.8 for reach. The shortfall is smaller than that form said.
+- **This time the 1/N₀² form with its fitted correction passes.** The measured B is 1.3 standard errors below its prediction for flat length and 1.4 for reach.
+- **So the third test went the other way from the first two.** In all three the measurement fell between the two forms. In the first two it lay nearer the 1/N₀ form, and in the third nearer the 1/N₀² form.
+- **The 1/N₀ form has been too low three times, by more each time.** For flat length the measured B was above its prediction by 1.0, 1.6 and 2.5 standard errors at #10¹², #10¹³ and #10¹⁴. For reach it was 1.1, 1.7 and 2.8. Each of these predictions came from a fresh fit that included the earlier test windows, and each fit was pulled the same way again.
+- **The 1/N₀² form has been too high three times, by less each time.** For flat length the measured B was below its prediction by 3.2, 2.8 and 1.3 standard errors. For reach it was 3.7, 3.1 and 1.4.
+- **The three tests are not independent evidence.** Each prediction was fitted with the windows of the earlier tests included.
+- **The curves of Figure 2 give the same picture.** They were fitted to the eight windows below zero #10¹² only. At #10¹⁴ the measured B is 3.0 standard errors above the 1/N₀ curve and 2.0 below the 1/N₀² curve for flat length, and 3.3 and 2.2 for reach. In B that is 0.0059 above the one and 0.0033 below the other, where at #10¹² the measurement lay close to the 1/N₀ curve. The third curve, the two-part picture with a fixed remainder, lies 7.2 standard errors below the measurement for flat length and 5.3 for reach.
+- **The lowest window does not change this outcome.** With both forms fitted to the nine windows from zero #500,001 on, the 1/N₀ form still misses, by 2.3 standard errors for flat length and 2.5 for reach. The 1/N₀² form then lands on the measurement: 0.3 and 0.4 standard errors.
+- **The error bar holds up without the bootstrap.** The values of B (flat length) in the 20 runs have a standard deviation of 0.0051, which puts the error of their mean at 0.0011, against the bootstrap's 0.0015. The fitted drift of B from run to run is −0.00027 ± 0.00020 per run, which is 1.4 standard errors from zero (`results/precise_scan_1e14.md`).
+
+**The gaps:**
+- **Measured:** B = 1.8425 ± 0.0011, a shortfall of 0.0048 ± 0.0012.
+- **The form a/N₀² + b/N₀³** predicted 0.0071 ± 0.0005. The measured B is 2.0 standard errors above that prediction.
+- **The form a/N₀ + b/N₀²** predicted 0.0083 ± 0.0007. The measured B is 2.8 standard errors above that prediction.
+- **So this time neither form passes cleanly.** The 1/N₀² form, which had predicted the ninth and the tenth window, is two standard errors off. The measured B was already above both predictions at #10¹³. The gap shortfall is closing faster than either form says.
+
+**All eleven windows together.** Table 13 repeats the fits of Tables 4, 9 and 11 with the eleventh window included.
+
+**Table 13.** Fits of the shortfall d(N₀) to all eleven windows. χ² values are followed by their degrees of freedom.
+
+| Form | Flat length | Reach |
+|---|---|---|
+| d = c/N₀^α, α free | α = 0.95 (1σ range 0.91 to 1.00), χ² = 13.08 / 9 | α = 0.91 (0.87 to 0.95), χ² = 16.99 / 9 |
+| d = c/N₀ | χ² = 14.13 / 10 | χ² = 21.45 / 10 |
+| d = c/N₀² | χ² = 319.90 / 10 | χ² = 396.90 / 10 |
+| d = a/N₀ + b/N₀² | a = 0.735 ± 0.042, b = −0.74 ± 0.50, χ² = 11.89 / 9 | a = 0.872 ± 0.045, b = −1.40 ± 0.53, χ² = 14.39 / 9 |
+| d = a/N₀² + b/N₀³ | a = 21.32 ± 0.83, b = −153.5 ± 8.9, χ² = 23.74 / 9 | a = 24.77 ± 0.88, b = −181.9 ± 9.5, χ² = 30.43 / 9 |
+| Zeta's limit left free, B = L − c/N₀ | L = 2.1925 ± 0.0017, which is 0.6σ below the CUE limit; χ² = 13.82 / 9 | L = 2.2739 ± 0.0018, 1.6σ below; χ² = 18.90 / 9 |
+| Zeta's limit left free, B = L − c/N₀² | L = 2.1736 ± 0.0010, 16.6σ below; c = 5.00, χ² = 43.91 / 9 | L = 2.2532 ± 0.0011, 18.5σ below; c = 5.41, χ² = 53.21 / 9 |
+
+- **The 1/N₀ form with a correction is still the better description of all eleven windows,** although its extrapolation has just missed. It gives χ² = 11.89 for flat length (9 degrees of freedom, probability 0.22) and 14.39 for reach (0.11). The form a/N₀² + b/N₀³ gives 23.74 (probability 0.0047) and 30.43 (0.00037).
+- **How both can be true.** The test compares the eleventh window with a curve fitted to the other ten. Table 13 fits the curve to all eleven, and the 1/N₀ form can follow the new window by changing its coefficients. It has done so with every window added: for flat length the correction term b went from −2.21 with eight windows to −1.74, −1.22 and now −0.74 ± 0.50, and a went from 0.858 to 0.735. A form whose coefficients keep moving in one direction describes the data it has seen and cannot be trusted further up.
+- **It is moving towards a pure 1/N₀ law.** With b at 1.5 standard errors from zero, the correction term is no longer needed for flat length. A pure 1/N₀ law fits the eleven windows (χ² = 14.13 for 10 degrees of freedom, probability 0.17). Its coefficient is 0.676, the same as on the first eight windows alone. For reach a pure 1/N₀ law remains poor (21.45, probability 0.018).
+- **The single power has moved up again:** 0.75, 0.84, 0.90 and now 0.95 for flat length; 0.68, 0.79, 0.85 and 0.91 for reach. It has risen with every window, so we still do not take it as a measured exponent.
+- **The strain on the limit is gone for flat length.** A 1/N₀ law with a free limit now lands 0.6 standard errors below the random-matrix value, after 2.8, 2.4 and 1.6. For reach it is 1.6, after 3.8, 3.4 and 2.8.
+- **A 1/N₀² approach to a lower level is ruled out more firmly:** χ² = 43.91 and 53.21 for 9 degrees of freedom.
+- **Without the lowest window the two forms cannot be told apart.** The single power is then 1.00 (0.95 to 1.06) for flat length and 0.97 (0.92 to 1.02) for reach. The two two-term forms give χ² = 10.60 and 9.97 for flat length (8 degrees of freedom), and 12.26 and 15.51 for reach. So the preference for the 1/N₀ form in Table 13 rests on the lowest window, as the earlier preferences did.
+- **The copula B is not described by any of these forms.** With eleven windows the two two-term forms give χ² = 44.11 and 32.66 for flat length (9 degrees of freedom). A single power gives 1.02 (1.00 to 1.05), with χ² = 43.31.
+- **The gaps.** The single power is 1.35 (1.27 to 1.45), after 0.97, 1.17 and 1.27. The form a/N₀² + b/N₀³ fits all eleven windows (χ² = 8.48 for 9 degrees of freedom), with a = 7.41 ± 0.61 and b = −45.0 ± 6.6. The form a/N₀ + b/N₀² does not (χ² = 23.54, probability 0.0051).
+
+**The remainder at zero #10¹⁴.** No prediction for the remainder had been announced.
+- **The slow-wave part** is 0.0050 ± 0.0008 there, which is 25% of the shortfall on rebuilt coils. The cut removes between five and six waves of the matrices of size 256.
+- **On rebuilt coils** (Table 7): the remainder at #10¹⁴ is 0.0151 ± 0.0028, against a mean of 0.0327 ± 0.0013 in the eight windows below zero #10¹². The difference is −0.0176 ± 0.0021, which is 8.3 standard errors. At #10¹² the remainder was 0.0250 ± 0.0029 and at #10¹³ it was 0.0204 ± 0.0028. In this window the rebuilt B is 0.003 above the true one, more than in any lower window (section 9, Tool 1), so the value on the true B in the next item is the safer one.
+- **On the true values of B:** B plus the slow-wave part is 2.1774 at #10¹⁴, against the level 2.1624 ± 0.0015 of the eight lower windows. That is +0.0150 ± 0.0021, or 7.2 standard errors. The remainder is 0.0161 ± 0.0018, against 0.0312 ± 0.0016 lower down, 0.0227 ± 0.0019 at #10¹² and 0.0192 ± 0.0017 at #10¹³. One level for all eleven windows is ruled out (χ² = 104.8 for 10 degrees of freedom).
+- **Reach shows the same.** On rebuilt coils its remainder is 0.0164 ± 0.0030, which is 6.9 standard errors below the mean of the eight lower windows. On the true values the difference is 5.3 standard errors, and one level for all eleven windows is ruled out (χ² = 55.5 for 10 degrees of freedom).
+- **So the remainder keeps closing, and it has about halved.** It was level between N₀ = 10 and 20, and each of the three windows above is lower than the one before.
+- **How fast it closes is still poorly determined.** A power law N₀^(−β) through the eleven remainders gives β = 0.53 ± 0.11 for flat length and 0.26 ± 0.12 for reach. As in section 11, a single power is a poor description of a quantity that is level up to N₀ = 20 and falls after that.
+- **The form of Figure 2 runs high here too.** The form a/N₀ + b/N₀², fitted to the eight lower windows and with the slow-wave part taken off, gives a remainder of 0.0220 at #10¹⁴. The measured one is 0.0161 ± 0.0018. This is the miss of that curve seen from another side, and not a separate finding.
+- **The gaps.** Their remainder is 0.0029 ± 0.0022 at #10¹⁴ on rebuilt positions, and a power law through the eleven values gives β = 1.28 ± 0.21.
+
+**What the three tests show, taken together:**
+- **The shortfall closes.** It has fallen in every one of the three test windows, for flat length, for reach and for the gaps, and so has the unexplained remainder.
+- **For the coil sizes the rate lies between the two fitted forms.** Three times the measurement fell between a/N₀ + b/N₀² and a/N₀² + b/N₀³. Neither form has predicted all three windows.
+- **Neither two-term form is a safe guide further up.** The 1/N₀ form passed two tests and missed the third. The 1/N₀² form missed two and passed the third.
+
+**What they do not show:**
+- **They do not establish a 1/N₀ law, and they do not establish a 1/N₀² law.** After the first two tests the 1/N₀ form looked the better guide. The third test does not bear that out.
+- **They do not exclude either family.** A pure 1/N₀ law still fits the eleven windows for flat length. A 1/N₀² law with further correction terms could be made to pass through them as well.
+- **They say nothing about what the remainder is.**
+
+**A next test.** The fits to all eleven windows give these shortfalls at zero #10¹⁵ (N₀ = 31.13). We record them here before any scan at that height.
+- **Flat length:** 0.0228 ± 0.0009 from a/N₀ + b/N₀², and 0.0169 ± 0.0006 from a/N₀² + b/N₀³.
+- **Reach:** 0.0266 ± 0.0009 and 0.0195 ± 0.0006.
+- **Gaps:** 0.0070 ± 0.0007 and 0.0062 ± 0.0004.
+
+No scan at that height is planned. It would take about three times as long as the one near zero #10¹⁴, which is about eleven hours on the PC used here. A window of 2 million coils would again separate the two forms by about four standard errors for the coil sizes.
+
+## 13. Related work
 
 We found no earlier study of B, of its dependence on height, or of its random-matrix value. The search covered the web, arXiv and zbMATH Open. It did not include MathSciNet, and three zbMATH topics could not be queried (details in `docs/literature.md`). We also asked on the question site MathOverflow on 24 November 2026 (https://mathoverflow.net/q/518185). After ten days no earlier study had been named. One comment recalled that the gap version had come up at a workshop, with no written source given, and that its random-matrix value had turned out not to be a simple calculation. The nearest work comes from three directions.
 
@@ -642,34 +759,35 @@ None of these looks at how consecutive values of Mₙ are ordered.
 - Farmer [F] describes "carrier waves": slow changes in the scale of ζ that persist over many zeros. They are a natural source of the positive correlations between neighbouring coil sizes.
 - In style, this note follows the numerical study of Amzallag, Arguin, Bailey, Hui and Rao [AABHR].
 
-## 13. Caveats and what would help
+## 14. Caveats and what would help
 
 **Caveats:**
-- **The limit is assumed, not shown.** We compare zeta with the large-N random-matrix value on the assumption that zeta's B tends to it. That is the standard expectation, but nothing proves it for this statistic. With all ten windows, a pure 1/N₀ law with a free limit lands 1.6σ (flat length) and 2.8σ (reach) below the random-matrix value (Table 11). That could mean a correction term, a different limit, or chance. The form with the random-matrix limit and a correction term fits all ten windows.
-- **The tests are two windows, and the size of the first was changed.** For the first test the plan was 300,000 coils, and on those the test decides nothing. Its verdict rests on the extension to 2 million coils, which was fixed after one number from the first 100,000 coils had been seen (section 10 gives the details). The second test was run exactly as planned (section 11).
-- **The margins are about three standard errors.** In each test the fitted 1/N₀² form missed by about that much for the coil sizes. That is strong but not overwhelming. The two tests are also not independent, because the predictions of the second were fitted with the window of the first.
-- **The tests rule out extrapolations, not families.** The form a/N₀² + b/N₀³ was extended from N₀ ≤ 20 to 24.5, then refitted and extended to 26.7, and it missed both times. A 1/N₀² law with further correction terms is not excluded. At these heights the effective matrix size of [BBLM] is only 2 to 6, so slowly converging expansions are to be expected.
-- **No single power has settled.** The fitted power for flat length rose from 0.75 to 0.84 to 0.90 as the two highest windows were added, and for the gaps from 0.97 to 1.17 to 1.27 (section 11). Whatever the true form is, a single power read off this range of heights is not it.
-- **Two scanners.** The first eight windows and the two highest come from different programs. They agree on every coil of the window at #10¹⁰ (section 2). That is the evidence that the step between the eighth and the ninth window is not an artefact. At zero #10¹³ only the precise scan was run, and it was checked there against mpmath.
+- **The limit is assumed, not shown.** We compare zeta with the large-N random-matrix value on the assumption that zeta's B tends to it. That is the standard expectation, but nothing proves it for this statistic. With all eleven windows, a pure 1/N₀ law with a free limit lands 0.6σ (flat length) and 1.6σ (reach) below the random-matrix value (Table 13). On eight windows it was 2.8σ and 3.8σ, so the data no longer hint at a different limit.
+- **The tests are three windows, and the size of the first was changed.** For the first test the plan was 300,000 coils, and on those the test decides nothing. Its verdict rests on the extension to 2 million coils, which was fixed after one number from the first 100,000 coils had been seen (section 10 gives the details). The second and the third test were run exactly as planned (sections 11 and 12).
+- **The margins are about three standard errors, and the tests disagree.** In the first two tests the fitted 1/N₀² form missed by about that much for the coil sizes and the 1/N₀ form passed. In the third the 1/N₀ form missed by 2.5 to 2.8 standard errors and the 1/N₀² form passed. Misses of that size are strong but not overwhelming. The tests are also not independent, because each prediction was fitted with the windows of the earlier tests.
+- **The tests rule out extrapolations, not families.** The form a/N₀² + b/N₀³ was extended from N₀ ≤ 20 to 24.5, then refitted and extended to 26.7, and it missed both times. Refitted again and extended to 28.9, it passed, and the form a/N₀ + b/N₀² missed. Neither a 1/N₀ law nor a 1/N₀² law with further correction terms is excluded. At these heights the effective matrix size of [BBLM] is only 2 to 6, so slowly converging expansions are to be expected.
+- **No single power has settled.** The fitted power for flat length rose from 0.75 to 0.84, 0.90 and 0.95 as the three highest windows were added, and for the gaps from 0.97 to 1.17, 1.27 and 1.35 (section 12). Whatever the true form is, a single power read off this range of heights is not it.
+- **Two scanners.** The first eight windows and the three highest come from different programs. They agree on every coil of the window at #10¹⁰ (section 2). That is the evidence that the step between the eighth and the ninth window is not an artefact. At zeros #10¹³ and #10¹⁴ only the precise scan was run, and it was checked there against mpmath.
 - **Section 9 rests on single runs.** It uses one sample of random matrices (size 256, about a million coils), one rebuilding depth (K = 64) and one placement of the cut (0.98 of the prime-2 frequency). The slow-wave part scales with the square of the cut, so a cut at 0.90 of that frequency would make it about a sixth smaller.
-- **The split of section 9.3 says less than it seemed to.** The slow-wave part is a property of random matrices, and it stands. The remainder is only what is left, and its flatness over the first eight windows did not mean that it is constant (sections 10 and 11).
+- **The split of section 9.3 says less than it seemed to.** The slow-wave part is a property of random matrices, and it stands. The remainder is only what is left, and its flatness over the first eight windows did not mean that it is constant (sections 10 to 12).
 - **The rebuilt coils are an approximation.** They reproduce the true B to within 0.002, which is small beside the shortfall and about the size of its statistical errors.
-- **The range of heights is short.** N₀ runs from 10 to 26.7, and each further unit needs zeros about 2.7 times higher.
+- **The range of heights is short.** N₀ runs from 10 to 28.9, and each further unit needs zeros about 2.7 times higher.
 - **The random-matrix limit depends mildly on how it is taken.** Reasonable choices span 2.1931 to 2.1942 for flat length (section 3). The fitted power moves by 0.01 between them. Only for the gaps is the limit confirmed by a calculation.
-- **The lowest window is special.** It covers N₀ from 0.8 to 10.8, its first zeros are the least accurate, and some conclusions about the form of the approach change when it is dropped (sections 6, 10 and 11). In particular, without it the second test does not separate the two fitted forms. In section 9.3 its cut is set for the top of the window, so for the lower zeros in it some waves that zeta lacks are left in, and its slow-wave part is slightly underestimated.
+- **The lowest window is special.** It covers N₀ from 0.8 to 10.8, its first zeros are the least accurate, and some conclusions about the form of the approach change when it is dropped (sections 6 and 10 to 12). In particular, without it the second test does not separate the two fitted forms, and the fits to all eleven windows do not prefer either form. In section 9.3 its cut is set for the top of the window, so for the lower zeros in it some waves that zeta lacks are left in, and its slow-wave part is slightly underestimated.
 - **The size measures are not independent evidence.** Flat length, 3D length and reach are computed from the same coils.
-- **The errors looked slightly generous on eight windows.** The best fits there have χ² near 2.5 for 6 degrees of freedom, a little low. With ten windows the best fits have χ² of 6 to 7 for 8 degrees of freedom, which is as expected.
+- **The errors looked slightly generous on eight windows.** The best fits there have χ² near 2.5 for 6 degrees of freedom, a little low. With eleven windows the best fits have χ² of 12 to 14 for 9 degrees of freedom, which is on the high side but acceptable.
 - **The correlations of the random-matrix runs have no error bars of their own.** The error on the copula limit comes from the scatter between matrix sizes.
 - **The hybrid model was tried in one form:** two weight functions, with primes independent of zeros. Other forms might behave differently. The same holds for the model of section 9.4.
-- **The literature search was not exhaustive** (section 12).
+- **The literature search was not exhaustive** (section 13).
 
 **What would help:**
-- **A window near zero #10¹⁴.** The precise scan has no height limit of its own; its cost per coil grows like the square root of the height. Section 11 lists what the fits to all ten windows predict there, and a plan. Each further factor of ten in the zero number costs about three times as much and adds only 2.2 to N₀, so this route gains height slowly.
+- **A window near zero #10¹⁵.** The precise scan has no height limit of its own; its cost per coil grows like the square root of the height. Section 12 lists what the fits to all eleven windows predict there. Each further factor of ten in the zero number costs about three times as much and adds only 2.2 to N₀, so this route gains height slowly. Three such steps have not settled the rate, and a fourth may not either.
+- **More coils lower down.** The choice between the forms leans on the lowest window, and the windows between zeros #3×10⁸ and #10¹⁰ have 100,000 to 300,000 coils each, with errors two to four times those of the three highest windows. Scanning them to 2 million coils with the precise scan should cost much less than the window near zero #10¹⁴ did, and would tighten every fit.
 - **An explanation of the remainder.** By section 9 the unexplained part sits where zeta has a few separate prime waves and a random matrix has a continuous range. The arithmetic corrections to the correlations of the zeros [BK] describe that difference, so a prediction of B from them would be the natural test. It would also have to give the rate at which the shortfall closes.
 - **Theory for the gap statistic.** The joint distribution of consecutive spacings is known for random matrices, and its finite-size corrections have been worked out [BFM, N]. A prediction for the gap version of B from the same arithmetic corrections could be compared directly with section 7. It is the simpler case, since the slow waves play almost no part in it (section 9.3). It also depends only on two consecutive spacing ratios, and joint densities of such ratios have been calculated for random matrices [ABGVV]. The random-matrix side of that comparison is already exact (section 3). What is missing is the zeta side: the size of the arithmetic corrections.
 - **Odlyzko's published correlations of consecutive spacings** (*Mathematics of Computation* 48 (1987) 273–308) would be a useful cross-check of section 7. We could not retrieve the paper while preparing this draft.
 
-## 14. Reproducing the numbers
+## 15. Reproducing the numbers
 
 Every number in this note comes from a file in `results/`, written by a script in `analysis/`. `python analysis/check_note.py` looks up each number quoted here among those files.
 
@@ -678,6 +796,7 @@ Every number in this note comes from a file in `results/`, written by a script i
 | Zeta scans, first eight windows | `scripts\run_phase2.ps1` | CSV files in `data\`; `phase2_spotcheck.txt` |
 | Precise scan near zero #10¹² | `scripts\precise_1e12.ps1` (runs `analysis/precise_scan.py` and `analysis/precise_summary.py`) | CSV files in `data\`; `precise_scan_1e12.md`, one report per run in `precise_1e12/` |
 | Precise scan near zero #10¹³ | `scripts\precise_1e13.ps1` (the same, 74 minutes) | CSV files in `data\`; `precise_scan_1e13.md`, one report per run in `precise_1e13/` |
+| Precise scan near zero #10¹⁴ | `scripts\precise_1e14.ps1` (the same, 203 minutes) | CSV files in `data\`; `precise_scan_1e14.md`, one report per run in `precise_1e14/` |
 | The precise scan against ZetaCoils at zero #10¹⁰ | `analysis/precise_scan.py --compare` | `precise_scan_check_1e10.md` |
 | ZetaCoils near zero #10¹² (cross-check only) | `scripts\run_1e12.ps1` | CSV files in `data\` |
 | Precision checks | `analysis/spotcheck.py` | `spotcheck_existing.txt`, `spotcheck_low.txt` |
@@ -699,9 +818,10 @@ Every number in this note comes from a file in `results/`, written by a script i
 | The precise scan against a 30-digit reference at zero #10¹³, 48 coils | `analysis/accuracy_check.py --precise` | `accuracy_1e13.md` |
 | Test of the predictions for zero #10¹² | `analysis/prediction_test.py` | `z1e12_test.md` (planned sample), `z1e12x_test.md` (whole window) |
 | Test of the predictions for zero #10¹³ | `analysis/prediction_test.py --test-from 10000000000000` | `z1e13_test.md` |
-| Figures | `analysis/figures.py` | `fig1_overview.png` to `fig6_second_test.png` |
+| Test of the predictions for zero #10¹⁴ | `analysis/prediction_test.py --test-from 100000000000000` | `z1e14_test.md` |
+| Figures | `analysis/figures.py` | `fig1_overview.png` to `fig7_third_test.png` |
 
-`scripts\analyze.ps1` reruns everything from "Statistics per window" down to "Hybrid model", the two tests of the predictions and the figures, from the data already on disk. It does not rerun the random-matrix and hybrid simulations, or the four scripts of section 9, which take between a quarter of an hour and about an hour each.
+`scripts\analyze.ps1` reruns everything from "Statistics per window" down to "Hybrid model", the three tests of the predictions and the figures, from the data already on disk. It does not rerun the random-matrix and hybrid simulations, or the four scripts of section 9, which take between a quarter of an hour and about an hour each.
 
 ## References
 
@@ -739,4 +859,4 @@ All entries were checked against a primary record (Crossref, arXiv or zbMATH); `
 ## Contributions
 
 - **Carlos Rafael Gomez Viramontes** conceived the project. The picture of ζ(½+it) as a corkscrew of coils, the definition of a big coil and the statistic B come from his zeta corkscrew project, and the ZetaCoils scanner that produced the first eight windows is part of that project. He directed the work, decided what to pursue, and is responsible for the content.
-- **Claude** (AI models made by Anthropic, used through Claude Code and an earlier chat session) wrote the analysis code in this repository, including the precise scanner used near zeros #10¹² and #10¹³, ran the scans and simulations, carried out the literature search and the reference checks, did the statistical analysis, and drafted the text and figures.
+- **Claude** (AI models made by Anthropic, used through Claude Code and an earlier chat session) wrote the analysis code in this repository, including the precise scanner used near zeros #10¹², #10¹³ and #10¹⁴, ran the scans and simulations, carried out the literature search and the reference checks, did the statistical analysis, and drafted the text and figures.
