@@ -31,6 +31,7 @@ Draft 4 of the note recorded what the fits to ten windows predict at zero #10¹�
 - **The remainder shrank again.** For flat length it is 0.0151 ± 0.0028 at #10¹⁴ on rebuilt coils, against 0.0327 ± 0.0013 in the eight windows below #10¹² (8.3 standard errors; 7.2 on the true values).
 - **The fitted single power keeps rising:** 0.75, 0.84, 0.90, 0.95 for flat length with eight to eleven windows; 0.97, 1.17, 1.27, 1.35 for the gaps.
 - **A free limit no longer sits below the random-matrix value:** with a pure 1/N0 law it is 0.6σ (flat) and 1.6σ (reach) below.
+- **An independent 30-digit reference for the first 48 coils** agrees with the file to its rounding, and mpmath's `zetazero` confirms that the first zero is number 10¹⁴ (`results/accuracy_1e14.md`).
 - **Next predictions, for zero #10¹⁵:** 0.0228 ± 0.0009 against 0.0169 ± 0.0006 for the flat-length shortfall (note, section 12). No scan is planned.
 
 ## The gap value for random matrices, calculated (2026-11-24, late evening)

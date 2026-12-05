@@ -87,10 +87,11 @@ Nothing here bears on the Riemann hypothesis. The statistic describes zeros on t
 - **Zeros and sizes.** For the first 48 coils of the window, a 30-digit reference was computed with mpmath. The 49 zeros agree with it to 5×10⁻⁷ and the flat lengths and reaches to 5×10⁻⁶. Those are the roundings of the data file, which holds heights to six decimals and sizes to five. All 46 coils that can be classified come out big or not big as in the reference.
 - **The zero number.** mpmath's `zetazero` finds zero number 10¹³ within 1.9×10⁻⁴ of the first zero of the scan, where the mean spacing is 0.2354. So the numbering of the window is confirmed independently of the smooth count.
 
-**Checks of the precise scan near zero #10¹⁴** (`results/precise_scan_1e14.md`). ZetaCoils was not run at this height either:
+**Checks of the precise scan near zero #10¹⁴** (`results/precise_scan_1e14.md`, `results/accuracy_1e14.md`). ZetaCoils was not run at this height either:
 - **Z.** At 120 random points in the window, Z agrees with `siegelz` at 30 digits to 7.0×10⁻¹².
 - **The zero count.** In all 20 runs the sign of Z alternates from zero to zero, and the zero numbers agree with the smooth count: the mean offset of a block of 500 zeros is never larger than 0.0046.
-- **Not done at this height.** The 30-digit reference for the first 48 coils and the independent check of the zero number with `zetazero`, both made at #10¹³, were not complete when this draft was written. At this height they take several hours with mpmath. So the numbering of this window rests on the smooth count alone.
+- **Zeros and sizes.** For the first 48 coils of the window, a 30-digit reference was computed with mpmath. The 49 zeros agree with it to 5×10⁻⁷ and the flat lengths and reaches to 5×10⁻⁶, the roundings of the data file. All 46 coils that can be classified come out big or not big as in the reference.
+- **The zero number.** mpmath's `zetazero` finds zero number 10¹⁴ within 1.3×10⁻³ of the first zero of the scan, where the mean spacing is 0.2174. So the numbering of this window is confirmed independently of the smooth count as well.
 
 The 2 million coils near zero #10¹² took 37 minutes on the PC used here, those near zero #10¹³ took 74 minutes and those near zero #10¹⁴ took 203 minutes. The number of terms in the sum grows like the square root of the height.
 
@@ -816,6 +817,7 @@ Every number in this note comes from a file in `results/`, written by a script i
 | The gap value for random matrices, calculated | `analysis/gap_exact.py` (about ten minutes) | `gap_exact.md`, `gap_exact.json` |
 | ZetaCoils accuracy at zero #10¹², 2,000 coils | `analysis/accuracy_check.py` | `accuracy_1e12.md` |
 | The precise scan against a 30-digit reference at zero #10¹³, 48 coils | `analysis/accuracy_check.py --precise` | `accuracy_1e13.md` |
+| The same at zero #10¹⁴, 48 coils (2 hours 48 minutes) | `analysis/accuracy_check.py --precise` | `accuracy_1e14.md` |
 | Test of the predictions for zero #10¹² | `analysis/prediction_test.py` | `z1e12_test.md` (planned sample), `z1e12x_test.md` (whole window) |
 | Test of the predictions for zero #10¹³ | `analysis/prediction_test.py --test-from 10000000000000` | `z1e13_test.md` |
 | Test of the predictions for zero #10¹⁴ | `analysis/prediction_test.py --test-from 100000000000000` | `z1e14_test.md` |

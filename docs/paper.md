@@ -54,7 +54,7 @@ Nothing here bears on the Riemann hypothesis. The statistic describes zeros on t
 - **Against mpmath at 30 digits:** Z agrees to 1.1×10⁻¹⁰ near zero #10¹², to 8.6×10⁻¹² near zero #10¹³ and to 7.0×10⁻¹² near zero #10¹⁴, at more than a hundred random points each.
 - **Against the first program where that one works:** on all 100,000 coils of the window at zero #10¹⁰ every row agrees, and every coil that can be classified comes out the same in both, big or not big.
 - **Zero count:** it checks its numbering against the smooth counting function. Over each window the mean offset of a block of 500 zeros never exceeds 0.0070.
-- **Zero number at #10¹³:** mpmath's `zetazero` finds zero number 10¹³ within 1.9×10⁻⁴ of the first zero of the window, where the mean spacing is 0.2354.
+- **Zero numbers at #10¹³ and #10¹⁴:** mpmath's `zetazero` finds zero number 10¹³ within 1.9×10⁻⁴ of the first zero of its window, where the mean spacing is 0.2354, and zero number 10¹⁴ within 1.3×10⁻³, where the mean spacing is 0.2174.
 
 **Errors.** Neighbouring coils are correlated, so standard errors come from a moving-block bootstrap [K] with blocks of 1,000 coils. Each of the three highest windows consists of 20 runs of 100,000 coils. The scatter between the runs gives ±0.0015, ±0.0010 and ±0.0011 for flat length, against the bootstrap's ±0.0016, ±0.0013 and ±0.0015.
 
